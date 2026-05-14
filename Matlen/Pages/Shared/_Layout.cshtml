@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Matlen</title>
+    <script type="importmap"></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var key = "matlen-theme-mode";
+            var storedMode = localStorage.getItem(key) || "auto";
+            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            var resolvedTheme = storedMode === "auto" ? (prefersDark ? "dark" : "light") : storedMode;
+            root.setAttribute("data-theme-mode", storedMode);
+            root.setAttribute("data-theme", resolvedTheme);
+        })();
+    </script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Matlen.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" asp-page="/Index" aria-label="Matlen dashboard">
+                <img src="~/brand/matlen-logo.svg" alt="Matlen" class="brand-logo" />
+            </a>
+            <div class="topbar-menu">
+                <button type="button" class="icon-button menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="topbar-actions">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16" />
+                        <path d="M4 12h16" />
+                        <path d="M4 17h16" />
+                    </svg>
+                </button>
+            </div>
+            <div class="topbar-actions" id="topbar-actions" data-menu-panel>
+                <button type="button" class="icon-button" data-theme-toggle aria-label="Theme: Auto" title="Theme: Auto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3.5v2.2M12 18.3v2.2M5.99 5.99l1.56 1.56M16.45 16.45l1.56 1.56M3.5 12h2.2M18.3 12h2.2M5.99 18.01l1.56-1.56M16.45 7.55l1.56-1.56M12 16.25A4.25 4.25 0 1 0 12 7.75a4.25 4.25 0 0 0 0 8.5Z" />
+                    </svg>
+                </button>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="icon-button" asp-page="/Profile/Index" aria-label="Settings" title="Settings">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 15.25A3.25 3.25 0 1 0 12 8.75a3.25 3.25 0 0 0 0 6.5Z" />
+                            <path d="M19.4 15a1.04 1.04 0 0 0 .21 1.15l.04.04a1.25 1.25 0 0 1 0 1.77l-1.61 1.61a1.25 1.25 0 0 1-1.77 0l-.04-.04a1.04 1.04 0 0 0-1.15-.21 1.04 1.04 0 0 0-.63.95V21a1.25 1.25 0 0 1-1.25 1.25h-2.28A1.25 1.25 0 0 1 9.67 21v-.06a1.04 1.04 0 0 0-.63-.95 1.04 1.04 0 0 0-1.15.21l-.04.04a1.25 1.25 0 0 1-1.77 0L4.47 18.6a1.25 1.25 0 0 1 0-1.77l.04-.04A1.04 1.04 0 0 0 4.72 15a1.04 1.04 0 0 0-.95-.63H3.7a1.25 1.25 0 0 1-1.25-1.25v-2.28A1.25 1.25 0 0 1 3.7 9.59h.06A1.04 1.04 0 0 0 4.72 8.96a1.04 1.04 0 0 0-.21-1.15l-.04-.04a1.25 1.25 0 0 1 0-1.77l1.61-1.61a1.25 1.25 0 0 1 1.77 0l.04.04a1.04 1.04 0 0 0 1.15.21 1.04 1.04 0 0 0 .63-.95V3.7A1.25 1.25 0 0 1 10.92 2.45h2.28A1.25 1.25 0 0 1 14.45 3.7v.06a1.04 1.04 0 0 0 .63.95 1.04 1.04 0 0 0 1.15-.21l.04-.04a1.25 1.25 0 0 1 1.77 0l1.61 1.61a1.25 1.25 0 0 1 0 1.77l-.04.04a1.04 1.04 0 0 0-.21 1.15c.16.38.54.63.95.63h.06a1.25 1.25 0 0 1 1.25 1.25v2.28a1.25 1.25 0 0 1-1.25 1.25h-.06a1.04 1.04 0 0 0-.95.63Z" />
+                        </svg>
+                    </a>
+
+                    @if (User.IsInRole("admin"))
+                    {
+                        <a class="icon-button" asp-page="/Admin/Index" aria-label="Admin area" title="Admin area">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3l7 4v5c0 4.25-2.9 8.16-7 9-4.1-.84-7-4.75-7-9V7l7-4Z" />
+                                <path d="M9.5 12.25l1.7 1.7 3.3-4.2" />
+                            </svg>
+                        </a>
+                    }
+
+                    <form method="post" asp-page="/Account/Logout">
+                        <button type="submit" class="icon-button" aria-label="Logout" title="Logout">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M15 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+                                <path d="M10 17l5-5-5-5" />
+                                <path d="M15 12H4" />
+                            </svg>
+                        </button>
+                    </form>
+                }
+            </div>
+        </header>
+
+        <main role="main" class="page-shell">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,66 @@
+@page
+@model Matlen.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Users";
+}
+
+<section class="dashboard-stack">
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Admin</p>
+                <h1>User management</h1>
+            </div>
+        </div>
+        <form method="post" class="form-panel">
+            <div asp-validation-summary="ModelOnly"></div>
+            <div class="form-row">
+                <label>
+                    Username
+                    <input asp-for="Input.UserName" />
+                </label>
+                <label>
+                    Password
+                    <input asp-for="Input.Password" type="password" />
+                </label>
+            </div>
+            <div class="form-row">
+                <label>
+                    Role
+                    <select asp-for="Input.Role">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </label>
+                <label>
+                    Native language
+                    <input asp-for="Input.NativeLanguage" />
+                </label>
+                <label>
+                    Learning language
+                    <input asp-for="Input.LearningLanguage" />
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Create user</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Active</p>
+                <h2>Existing accounts</h2>
+            </div>
+        </div>
+        <div class="dictionary-list">
+            @foreach (var user in Model.Users)
+            {
+                <article class="dictionary-option selected">
+                    <strong>@user.UserName</strong>
+                    <span>@user.Role</span>
+                    <small>@user.NativeLanguage / @user.LearningLanguage</small>
+                </article>
+            }
+        </div>
+    </section>
+</section>

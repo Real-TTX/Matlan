@@ -1,0 +1,34 @@
+@page
+@model Matlen.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="auth-shell">
+    <div class="auth-brand" aria-hidden="true">
+        <img src="~/brand/matlen-logo.svg" alt="Matlen" />
+    </div>
+
+    <div class="hero-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Keep learning today</h1>
+        <p>Your courses, reviews, and new words are already waiting.</p>
+    </div>
+
+    <form method="post" class="panel form-panel">
+        <div asp-validation-summary="ModelOnly"></div>
+        <label>
+            Username
+            <input asp-for="Input.UserName" autocomplete="username" />
+        </label>
+        <label>
+            Password
+            <input asp-for="Input.Password" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

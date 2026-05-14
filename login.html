@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-theme-mode="auto">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Matlen</title>
+    <script type="importmap">{
+  "imports": {
+    "./js/site.js": "./js/site.qnxaujdgn6.js",
+    "./lib/bootstrap/dist/js/bootstrap.bundle.js": "./lib/bootstrap/dist/js/bootstrap.bundle.6cfz1n2cew.js",
+    "./lib/bootstrap/dist/js/bootstrap.bundle.min.js": "./lib/bootstrap/dist/js/bootstrap.bundle.min.493y06b0oq.js",
+    "./lib/bootstrap/dist/js/bootstrap.esm.min.js": "./lib/bootstrap/dist/js/bootstrap.esm.min.jj8uyg4cgr.js",
+    "./lib/bootstrap/dist/js/bootstrap.esm.js": "./lib/bootstrap/dist/js/bootstrap.esm.vr1egmr9el.js",
+    "./lib/bootstrap/dist/js/bootstrap.min.js": "./lib/bootstrap/dist/js/bootstrap.min.63fj8s7r0e.js",
+    "./lib/bootstrap/dist/js/bootstrap.js": "./lib/bootstrap/dist/js/bootstrap.notf2xhcfb.js",
+    "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js": "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.47otxtyo56.js",
+    "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js": "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.4v8eqarkd7.js",
+    "./lib/jquery-validation/dist/additional-methods.js": "./lib/jquery-validation/dist/additional-methods.83jwlth58m.js",
+    "./lib/jquery-validation/dist/additional-methods.min.js": "./lib/jquery-validation/dist/additional-methods.min.mrlpezrjn3.js",
+    "./lib/jquery-validation/dist/jquery.validate.js": "./lib/jquery-validation/dist/jquery.validate.lzl9nlhx6b.js",
+    "./lib/jquery-validation/dist/jquery.validate.min.js": "./lib/jquery-validation/dist/jquery.validate.min.ag7o75518u.js",
+    "./lib/jquery/dist/jquery.js": "./lib/jquery/dist/jquery.0i3buxo5is.js",
+    "./lib/jquery/dist/jquery.min.js": "./lib/jquery/dist/jquery.min.o1o13a6vjx.js",
+    "./lib/jquery/dist/jquery.slim.js": "./lib/jquery/dist/jquery.slim.2z0ns9nrw6.js",
+    "./lib/jquery/dist/jquery.slim.min.js": "./lib/jquery/dist/jquery.slim.min.muycvpuwrr.js"
+  },
+  "integrity": {
+    "./js/site.js": "sha256-Gl1mDkqSAQHumoXe9K8KCa0LhvyAHvMp1gpMioIFv2M=",
+    "./js/site.qnxaujdgn6.js": "sha256-Gl1mDkqSAQHumoXe9K8KCa0LhvyAHvMp1gpMioIFv2M=",
+    "./lib/bootstrap/dist/js/bootstrap.bundle.6cfz1n2cew.js": "sha256-mkoRoV24jV+rCPWcHDR5awPx8VuzzJKN0ibhxZ9/WaM=",
+    "./lib/bootstrap/dist/js/bootstrap.bundle.js": "sha256-mkoRoV24jV+rCPWcHDR5awPx8VuzzJKN0ibhxZ9/WaM=",
+    "./lib/bootstrap/dist/js/bootstrap.bundle.min.493y06b0oq.js": "sha256-CDOy6cOibCWEdsRiZuaHf8dSGGJRYuBGC+mjoJimHGw=",
+    "./lib/bootstrap/dist/js/bootstrap.bundle.min.js": "sha256-CDOy6cOibCWEdsRiZuaHf8dSGGJRYuBGC+mjoJimHGw=",
+    "./lib/bootstrap/dist/js/bootstrap.esm.js": "sha256-exiXZNJDwucXfuje3CbXPbuS6+Ery3z9sP+pgmvh8nA=",
+    "./lib/bootstrap/dist/js/bootstrap.esm.min.jj8uyg4cgr.js": "sha256-QZdFT1ZNdly4rmgUBtXmXFS9BU1FTa+sPe6h794sFRQ=",
+    "./lib/bootstrap/dist/js/bootstrap.esm.min.js": "sha256-QZdFT1ZNdly4rmgUBtXmXFS9BU1FTa+sPe6h794sFRQ=",
+    "./lib/bootstrap/dist/js/bootstrap.esm.vr1egmr9el.js": "sha256-exiXZNJDwucXfuje3CbXPbuS6+Ery3z9sP+pgmvh8nA=",
+    "./lib/bootstrap/dist/js/bootstrap.js": "sha256-+UW802wgVfnjaSbdwyHLlU7AVplb0WToOlvN1CnzIac=",
+    "./lib/bootstrap/dist/js/bootstrap.min.63fj8s7r0e.js": "sha256-3gQJhtmj7YnV1fmtbVcnAV6eI4ws0Tr48bVZCThtCGQ=",
+    "./lib/bootstrap/dist/js/bootstrap.min.js": "sha256-3gQJhtmj7YnV1fmtbVcnAV6eI4ws0Tr48bVZCThtCGQ=",
+    "./lib/bootstrap/dist/js/bootstrap.notf2xhcfb.js": "sha256-+UW802wgVfnjaSbdwyHLlU7AVplb0WToOlvN1CnzIac=",
+    "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.47otxtyo56.js": "sha256-wJQaJ0XynBE2fq6CexXXhxKu7fstVmQc7V2MHNTo+WQ=",
+    "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js": "sha256-wJQaJ0XynBE2fq6CexXXhxKu7fstVmQc7V2MHNTo+WQ=",
+    "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.4v8eqarkd7.js": "sha256-YJa7W8EiQdQpkk93iGEjjnLSUWRpRJbSfzfURh1kxz4=",
+    "./lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js": "sha256-YJa7W8EiQdQpkk93iGEjjnLSUWRpRJbSfzfURh1kxz4=",
+    "./lib/jquery-validation/dist/additional-methods.83jwlth58m.js": "sha256-XL6yOf4sfG2g15W8aB744T4ClbiDG4IMGl2mi0tbzu0=",
+    "./lib/jquery-validation/dist/additional-methods.js": "sha256-XL6yOf4sfG2g15W8aB744T4ClbiDG4IMGl2mi0tbzu0=",
+    "./lib/jquery-validation/dist/additional-methods.min.js": "sha256-jhvKRxZo6eW/PyCe+4rjBLzqesJlE8rnyQGEjk8l2k8=",
+    "./lib/jquery-validation/dist/additional-methods.min.mrlpezrjn3.js": "sha256-jhvKRxZo6eW/PyCe+4rjBLzqesJlE8rnyQGEjk8l2k8=",
+    "./lib/jquery-validation/dist/jquery.validate.js": "sha256-kRL82372ur5YrVTjFWp9muao9yeU8AoLiJxSb5ekmHg=",
+    "./lib/jquery-validation/dist/jquery.validate.lzl9nlhx6b.js": "sha256-kRL82372ur5YrVTjFWp9muao9yeU8AoLiJxSb5ekmHg=",
+    "./lib/jquery-validation/dist/jquery.validate.min.ag7o75518u.js": "sha256-umbTaFxP31Fv6O1itpLS/3+v5fOAWDLOUzlmvOGaKV4=",
+    "./lib/jquery-validation/dist/jquery.validate.min.js": "sha256-umbTaFxP31Fv6O1itpLS/3+v5fOAWDLOUzlmvOGaKV4=",
+    "./lib/jquery/dist/jquery.0i3buxo5is.js": "sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=",
+    "./lib/jquery/dist/jquery.js": "sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=",
+    "./lib/jquery/dist/jquery.min.js": "sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=",
+    "./lib/jquery/dist/jquery.min.o1o13a6vjx.js": "sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=",
+    "./lib/jquery/dist/jquery.slim.2z0ns9nrw6.js": "sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=",
+    "./lib/jquery/dist/jquery.slim.js": "sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=",
+    "./lib/jquery/dist/jquery.slim.min.js": "sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=",
+    "./lib/jquery/dist/jquery.slim.min.muycvpuwrr.js": "sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8="
+  }
+}</script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var key = "matlen-theme-mode";
+            var storedMode = localStorage.getItem(key) || "auto";
+            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            var resolvedTheme = storedMode === "auto" ? (prefersDark ? "dark" : "light") : storedMode;
+            root.setAttribute("data-theme-mode", storedMode);
+            root.setAttribute("data-theme", resolvedTheme);
+        })();
+    </script>
+    <link rel="stylesheet" href="/css/site.qjfchqphhp.css" />
+    <link rel="stylesheet" href="/Matlen.oppigywcvf.styles.css" />
+</head>
+<body>
+    <div b-txe17pisle class="app-shell">
+        <header b-txe17pisle class="topbar">
+            <a class="brand" aria-label="Matlen Dashboard" href="/">
+                <img src="/brand/matlen-logo.q2106aw9y0.svg" alt="Matlen" class="brand-logo" />
+            </a>
+            <div b-txe17pisle class="topbar-menu">
+                <button b-txe17pisle type="button" class="icon-button menu-toggle" data-menu-toggle aria-label="Menü öffnen" aria-expanded="false" aria-controls="topbar-actions">
+                    <svg b-txe17pisle viewBox="0 0 24 24" aria-hidden="true">
+                        <path b-txe17pisle d="M4 7h16" />
+                        <path b-txe17pisle d="M4 12h16" />
+                        <path b-txe17pisle d="M4 17h16" />
+                    </svg>
+                </button>
+            </div>
+            <div b-txe17pisle class="topbar-actions" id="topbar-actions" data-menu-panel>
+                <button b-txe17pisle type="button" class="icon-button" data-theme-toggle aria-label="Theme: Auto" title="Theme: Auto">
+                    <svg b-txe17pisle viewBox="0 0 24 24" aria-hidden="true">
+                        <path b-txe17pisle d="M12 3.5v2.2M12 18.3v2.2M5.99 5.99l1.56 1.56M16.45 16.45l1.56 1.56M3.5 12h2.2M18.3 12h2.2M5.99 18.01l1.56-1.56M16.45 7.55l1.56-1.56M12 16.25A4.25 4.25 0 1 0 12 7.75a4.25 4.25 0 0 0 0 8.5Z" />
+                    </svg>
+                </button>
+
+            </div>
+        </header>
+
+        <main b-txe17pisle role="main" class="page-shell">
+            
+<section class="auth-shell">
+    <div class="auth-brand" aria-hidden="true">
+        <img src="/brand/matlen-logo.q2106aw9y0.svg" alt="Matlen" />
+    </div>
+
+    <div class="hero-card">
+        <p class="eyebrow">Willkommen zurueck</p>
+        <h1>Heute weiterlernen</h1>
+        <p>Deine Sessions, Wiederholungen und neue Woerter warten schon.</p>
+    </div>
+
+    <form method="post" class="panel form-panel">
+        
+        <label>
+            Benutzername
+            <input autocomplete="username" type="text" data-val="true" data-val-required="The UserName field is required." id="Input_UserName" name="Input.UserName" value="" />
+        </label>
+        <label>
+            Passwort
+            <input autocomplete="current-password" type="password" data-val="true" data-val-required="The Password field is required." id="Input_Password" name="Input.Password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Einloggen</button>
+    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8PwZHMrskhJLhhHmFliyVlE-G3-KD-YWkXt_r16VuRRD9GaFBC3YWhpuHHscKbBX-37ZhdBuNCEm8oAydQJcAtMlxLKEFiFZfWUjz9rQOBN5IpDo0vjF0DTEWbkjDHteHIiRZCyUvkwTmBDvRRm1f80" /></form>
+</section>
+
+
+        </main>
+    </div>
+
+    <script src="/js/site.qnxaujdgn6.js"></script>
+    
+    <script src="/lib/jquery-validation/dist/jquery.validate.min.ag7o75518u.js"></script>
+<script src="/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.4v8eqarkd7.js"></script>
+
+
+</body>
+</html>

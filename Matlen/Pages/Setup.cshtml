@@ -1,0 +1,32 @@
+@page
+@model Matlen.Pages.SetupModel
+@{
+    ViewData["Title"] = "First admin";
+    Layout = "_Layout";
+}
+
+<section class="auth-shell">
+    <div class="hero-card">
+        <p class="eyebrow">First start</p>
+        <h1>Prepare Matlen</h1>
+        <p>Create the first admin. That is all the container needs on first launch.</p>
+    </div>
+
+    <form method="post" class="panel form-panel">
+        <label>
+            Username
+            <input asp-for="Input.UserName" autocomplete="username" />
+            <span asp-validation-for="Input.UserName"></span>
+        </label>
+        <label>
+            Password
+            <input asp-for="Input.Password" autocomplete="new-password" />
+            <span asp-validation-for="Input.Password"></span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Create admin</button>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

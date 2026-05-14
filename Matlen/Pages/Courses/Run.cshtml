@@ -1,0 +1,123 @@
+@page "{id:guid}"
+@model Matlen.Pages.Courses.RunModel
+@{
+    ViewData["Title"] = "Course";
+}
+
+@if (Model.Completed)
+{
+    <section class="panel completion-card">
+        <p class="eyebrow">Course complete</p>
+        <h1>Strong finish. Your course is done.</h1>
+        <p>Words you struggled with will automatically get more weight next time.</p>
+        <a class="btn btn-primary" asp-page="/Index">Back to dashboard</a>
+    </section>
+}
+else if (Model.CurrentWord is not null)
+{
+    <section class="session-shell">
+        <div class="session-topline">
+            <span>@(Model.CompletedCount + 1) / @Model.TotalCount</span>
+            <strong>@Model.Dictionary?.Name</strong>
+        </div>
+
+        <article class="word-card panel session-card">
+            <div class="session-card-top">
+                <div class="session-meta-line">
+                    <span class="session-last-seen">@Model.GetLastSeenLabel()</span>
+                    @if (Model.CurrentCourseWord?.IsRepeat == true)
+                    {
+                        <span class="session-repeat-tag">Repeat</span>
+                    }
+                </div>
+                <form method="post" class="favorite-form">
+                    <input type="hidden" name="operation" value="toggleFavorite" />
+                    <input type="hidden" name="dictionaryId" value="@Model.Dictionary!.Id" />
+                    <input type="hidden" name="wordId" value="@Model.CurrentWord.Id" />
+                    <button type="submit" class="favorite-button @(Model.CurrentProgress?.IsFavorite == true ? "favorite-active" : string.Empty)" aria-label="Toggle favorite">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3.6 2.56 5.18 5.72.83-4.14 4.04.98 5.7L12 16.66 6.88 19.35l.98-5.7L3.72 9.61l5.72-.83L12 3.6Z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <div class="word-meta">
+                <p class="eyebrow">@Model.Dictionary?.SourceLanguage</p>
+                @if (!string.IsNullOrWhiteSpace(Model.CurrentWord.WordCode))
+                {
+                    <span class="language-chip">@Model.CurrentWord.WordCode</span>
+                }
+            </div>
+            <h1>@Model.CurrentWord.Word</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentWord.TranslationDescription))
+            {
+                <p class="hint">@Model.CurrentWord.TranslationDescription</p>
+            }
+            @if (!Model.ShowResult)
+            {
+                <form method="post" class="answer-form">
+                    <input type="hidden" name="operation" value="check" />
+                    <input type="hidden" asp-for="Input.CourseId" />
+                    <input type="hidden" asp-for="Input.CourseWordId" />
+                    <input type="hidden" asp-for="Input.WordId" />
+                    <label class="answer-label">
+                        Your answer
+                        <input asp-for="Input.UserAnswer" autocomplete="off" autocapitalize="off" spellcheck="false" class="answer-input" placeholder="Type your answer" />
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block btn-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        <span>Check</span>
+                    </button>
+                    <button type="submit" name="markUnknown" value="true" class="btn btn-danger btn-block btn-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 8v5" />
+                            <path d="M12 16h.01" />
+                            <circle cx="12" cy="12" r="9" />
+                        </svg>
+                        <span>I don't know</span>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <div class="answer-result-stack">
+                    <div class="answer-result-row @(Model.LastAnswerWasCorrect ? "answer-result-correct" : "answer-result-wrong")">
+                        <span class="answer-result-icon">@((Model.LastAnswerWasCorrect) ? "OK" : "X")</span>
+                        <strong>@Model.SubmittedAnswer</strong>
+                    </div>
+                    <div class="answer-result-row answer-result-correct">
+                        <span class="answer-result-icon">OK</span>
+                        <strong>@Model.CurrentWord.Translation</strong>
+                    </div>
+                </div>
+
+                <form method="post" class="answer-form">
+                    <input type="hidden" name="operation" value="next" />
+                    <input type="hidden" asp-for="Input.CourseId" />
+                    <input type="hidden" asp-for="Input.CourseWordId" />
+                    <input type="hidden" asp-for="Input.WordId" />
+                    <input type="hidden" asp-for="Input.UserAnswer" />
+                    <input type="hidden" asp-for="Input.Rating" />
+                    <button type="submit" class="btn btn-primary btn-block btn-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14" />
+                            <path d="m13 6 6 6-6 6" />
+                        </svg>
+                        <span>Next word</span>
+                    </button>
+                </form>
+            }
+        </article>
+    </section>
+}
+else
+{
+    <section class="panel completion-card">
+        <p class="eyebrow">Course</p>
+        <h1>This course could not be loaded.</h1>
+        <p>Please start it again from the dashboard.</p>
+        <a class="btn btn-primary" asp-page="/Index">Go to dashboard</a>
+    </section>
+}

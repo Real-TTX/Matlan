@@ -1,0 +1,17 @@
+{
+  "schema": "matlen.user-settings.v1",
+  "generatedAtUtc": "2026-04-19T12:05:51.4106738+00:00",
+  "Id": "237a1817-9406-44f6-99f3-b88ab8b9ee2c",
+  "UserName": "Matthias",
+  "Role": "admin",
+  "NativeLanguage": "Deutsch",
+  "LearningLanguage": "Englisch",
+  "CreatedAtUtc": "2026-04-18T20:55:47.9986256+00:00",
+  "LastCourseCompletedAtUtc": "2026-04-18T21:14:30.5303463+00:00",
+  "trainerSettings": {
+    "CourseSize": 20,
+    "NewWordsPerCourse": 6,
+    "ReviewBoost": 4,
+    "RepeatIncorrectWordsInCourse": true
+  }
+}

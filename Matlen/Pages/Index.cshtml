@@ -1,0 +1,161 @@
+@page
+@model Matlen.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="dashboard-stack">
+    <div class="hero-card">
+        <p class="eyebrow">Dashboard</p>
+        <h1>Your daily vocabulary flow</h1>
+        <p>Short courses, focused reviews, and fresh words exactly when they make sense.</p>
+    </div>
+
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span>Streak</span>
+            <strong>@Model.Dashboard.StreakDays</strong>
+            <small>days in a row</small>
+        </article>
+        <article class="stat-card">
+            <span>Courses</span>
+            <strong>@Model.Dashboard.TotalCourses</strong>
+            <small>completed</small>
+        </article>
+        <article class="stat-card">
+            <span>Words</span>
+            <strong>@Model.Dashboard.TotalWords</strong>
+            <small>available</small>
+        </article>
+        <article class="stat-card">
+            <span>Repeat</span>
+            <strong>@Model.Dashboard.RepeatWords</strong>
+            <small>need focus</small>
+        </article>
+        <article class="stat-card">
+            <span>New</span>
+            <strong>@Model.Dashboard.NewWordsReady</strong>
+            <small>ready now</small>
+        </article>
+        <article class="stat-card">
+            <span>Favorites</span>
+            <strong>@Model.Dashboard.FavoriteWords</strong>
+            <small>saved</small>
+        </article>
+    </div>
+
+    <section class="panel quick-access-panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Quick access</p>
+                <h2>Favorites where they are instantly reachable</h2>
+            </div>
+        </div>
+        <div class="quick-access-row">
+            <div class="quick-access-copy">
+                <strong>@Model.Dashboard.FavoriteWords favorites saved</strong>
+                @if (Model.Dashboard.FavoriteItems.Count > 0)
+                {
+                    <span>Use them as a short focused set whenever you want.</span>
+                }
+                else
+                {
+                    <span>Star words inside a course and they will appear here.</span>
+                }
+            </div>
+            <form method="post" asp-page="/Courses/Start" class="favorites-form favorites-form-compact">
+                <input type="hidden" name="dictionaryId" value="@Model.Dashboard.ActiveDictionaryId" />
+                <input type="hidden" name="favoritesOnly" value="true" />
+                <button type="submit" class="btn btn-secondary" @(Model.Dashboard.FavoriteWords == 0 ? "disabled" : null)>Practice favorites</button>
+            </form>
+        </div>
+        @if (Model.Dashboard.FavoriteItems.Count > 0)
+        {
+            <div class="chip-grid chip-grid-compact">
+                @foreach (var word in Model.Dashboard.FavoriteItems.Take(4))
+                {
+                    <div class="word-chip word-chip-favorite">
+                        <strong>@word.Prompt</strong>
+                        <span>@word.Answer</span>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    @if (Model.Dashboard.OpenCourseId is not null)
+    {
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Active course</p>
+                    <h2>Pick up exactly where you left off</h2>
+                </div>
+            </div>
+            <div class="session-ready-card">
+                <strong>@Model.Dashboard.OpenCourseDictionaryName</strong>
+                <span>@Model.Dashboard.OpenCourseCompletedCount / @Model.Dashboard.OpenCourseTotalCount completed</span>
+                <small>Your current course stays available until you finish or cancel it.</small>
+            </div>
+            <div class="inline-actions dashboard-course-actions">
+                <a class="btn btn-primary" asp-page="/Courses/Run" asp-route-id="@Model.Dashboard.OpenCourseId">Continue course</a>
+                <form method="post" asp-page="/Courses/Start">
+                    <input type="hidden" name="operation" value="cancel" />
+                    <input type="hidden" name="courseId" value="@Model.Dashboard.OpenCourseId" />
+                    <button type="submit" class="btn btn-secondary">Cancel course</button>
+                </form>
+            </div>
+        </section>
+    }
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Hard words</p>
+                <h2>These words may come back more often today</h2>
+            </div>
+        </div>
+        <div class="chip-grid">
+            @foreach (var word in Model.Dashboard.HardWords)
+            {
+                <div class="word-chip">
+                    <strong>@word.Prompt</strong>
+                    <span>@word.Answer</span>
+                </div>
+            }
+        </div>
+    </section>
+
+    <form method="post" asp-page="/Courses/Start" class="session-start-form">
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Next course</p>
+                    <h2>Start your next @Model.Dashboard.CourseSize-word course right away</h2>
+                </div>
+            </div>
+
+            @if (Model.Dashboard.ActiveDictionaryId is null)
+            {
+                <p>No dictionary is active yet. Please import one first in the admin area.</p>
+            }
+            else
+            {
+                <input type="hidden" name="dictionaryId" value="@Model.Dashboard.ActiveDictionaryId" />
+                <div class="session-ready-card">
+                    <strong>@Model.Dashboard.ActiveDictionaryName</strong>
+                    <span>@Model.Dashboard.CourseSize words per course</span>
+                    <small>@Model.Dashboard.ActiveDictionaryWordCount words in the active dictionary</small>
+                </div>
+            }
+        </section>
+
+        @if (Model.Dashboard.ActiveDictionaryId is not null && Model.Dashboard.OpenCourseId is null)
+        {
+            <div class="sticky-cta-spacer" aria-hidden="true"></div>
+            <div class="sticky-cta sticky-cta-floating">
+                <button type="submit" class="btn btn-primary btn-block">Start</button>
+            </div>
+        }
+    </form>
+</section>

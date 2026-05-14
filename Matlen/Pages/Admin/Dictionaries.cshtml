@@ -1,0 +1,261 @@
+@page
+@model Matlen.Pages.Admin.DictionariesModel
+@{
+    ViewData["Title"] = "Dictionaries";
+}
+
+<section class="dashboard-stack">
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="panel session-feedback session-feedback-correct">
+            <strong>@Model.StatusMessage</strong>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="panel session-feedback session-feedback-wrong">
+            <strong>@Model.ErrorMessage</strong>
+        </div>
+    }
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Admin</p>
+                <h1>Create dictionary</h1>
+                <p>Set the source language and learning language first. After that you can add single words or import complete files.</p>
+            </div>
+        </div>
+        <form method="post" asp-page-handler="CreateDictionary" class="form-panel">
+            <label>
+                Name
+                <input asp-for="CreateInput.Name" placeholder="Optional, e.g. German -> English" />
+            </label>
+            <div class="form-row">
+                <label>
+                    Source language
+                    <input asp-for="CreateInput.SourceLanguage" placeholder="German" />
+                </label>
+                <label>
+                    Learning language
+                    <input asp-for="CreateInput.TargetLanguage" placeholder="English" />
+                </label>
+            </div>
+            <label>
+                Description
+                <input asp-for="CreateInput.Description" placeholder="Optional" />
+            </label>
+            <button type="submit" class="btn btn-primary">Create dictionary</button>
+        </form>
+    </div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Overview</p>
+                <h2>Available dictionaries</h2>
+            </div>
+        </div>
+        <div class="dictionary-list">
+            @foreach (var dictionary in Model.Dictionaries)
+            {
+                <article class="dictionary-option @(Model.SelectedDictionary?.Id == dictionary.Id ? "selected" : string.Empty)">
+                    <strong>@dictionary.Name</strong>
+                    <span>@dictionary.SourceLanguage -> @dictionary.TargetLanguage</span>
+                    <small>@dictionary.WordCount words @(dictionary.IsActive ? "- active" : string.Empty)</small>
+                    <div class="inline-actions">
+                        <a class="btn btn-secondary" asp-page="/Admin/Dictionaries" asp-route-dictionaryId="@dictionary.Id">Manage</a>
+                        @if (!dictionary.IsActive)
+                        {
+                            <form method="post" asp-page-handler="SetActive">
+                                <input type="hidden" name="dictionaryId" value="@dictionary.Id" />
+                                <button type="submit" class="btn btn-secondary">Set active</button>
+                            </form>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    @if (Model.SelectedDictionary is not null)
+    {
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Management</p>
+                    <h2>@Model.SelectedDictionary.Name</h2>
+                    <p>@Model.SelectedDictionary.SourceLanguage -> @Model.SelectedDictionary.TargetLanguage</p>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <div class="panel admin-subpanel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Single entry</p>
+                            <h3>Add word</h3>
+                        </div>
+                    </div>
+                    <form method="post" asp-page-handler="AddWord" class="form-panel">
+                        <input type="hidden" name="dictionaryId" value="@Model.SelectedDictionary.Id" />
+                        <label>
+                            Word
+                            <input asp-for="WordInput.Word" />
+                        </label>
+                        <div class="form-row">
+                            <label>
+                                WordCode
+                                <input asp-for="WordInput.WordCode" />
+                            </label>
+                            <label>
+                                Translation
+                                <input asp-for="WordInput.Translation" />
+                            </label>
+                            <label>
+                                TranslationCode
+                                <input asp-for="WordInput.TranslationCode" />
+                            </label>
+                        </div>
+                        <label>
+                            TranslationDescription
+                            <input asp-for="WordInput.TranslationDescription" />
+                        </label>
+                        <label>
+                            TranslationSample
+                            <input asp-for="WordInput.TranslationSample" />
+                        </label>
+                        <button type="submit" class="btn btn-primary">Save entry</button>
+                    </form>
+                </div>
+
+                <div class="panel admin-subpanel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">FreeDict</p>
+                            <h3>Import directly from FreeDict</h3>
+                            <p>Supports FreeDict TEI sources by code or direct URL.</p>
+                        </div>
+                    </div>
+                    <form method="post" asp-page-handler="ImportFreeDict" class="form-panel">
+                        <input type="hidden" name="dictionaryId" value="@Model.SelectedDictionary.Id" />
+                        <label>
+                            FreeDict code or URL
+                            <input asp-for="FreeDictInput.CodeOrUrl" placeholder="eng-deu or https://download.freedict.org/generated/eng-deu/eng-deu.tei" />
+                        </label>
+                        <p class="form-help">Matlen uses the official FreeDict TEI sources, for example from `download.freedict.org/generated/...`.</p>
+                        <button type="submit" class="btn btn-secondary">Import FreeDict</button>
+                    </form>
+                </div>
+
+                <div class="panel admin-subpanel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Import</p>
+                            <h3>CSV, JSON, XML or URL</h3>
+                            <p>JSON uses the first array, XML uses the first repeating element group. Then you map the fields.</p>
+                        </div>
+                    </div>
+                    <form method="post" asp-page-handler="PreviewImport" enctype="multipart/form-data" class="form-panel">
+                        <input type="hidden" name="dictionaryId" value="@Model.SelectedDictionary.Id" />
+                        <div class="form-row">
+                            <label>
+                                Format hint
+                                <select asp-for="ImportInput.FormatHint">
+                                    <option value="">Automatic</option>
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                    <option value="xml">XML</option>
+                                </select>
+                            </label>
+                            <label>
+                                File
+                                <input asp-for="UploadFile" type="file" accept=".csv,.json,.xml,.txt,application/json,text/csv,text/xml,application/xml" />
+                            </label>
+                        </div>
+                        <label>
+                            URL
+                            <input asp-for="ImportInput.SourceUrl" placeholder="https://example.com/words.json" />
+                        </label>
+                        <label>
+                            Content
+                            <textarea asp-for="ImportInput.Content" rows="8" placeholder='Word;WordCode;Translation;TranslationCode;TranslationDescription;TranslationSample'></textarea>
+                        </label>
+                        <p class="form-help">You can paste content, upload a file, or import directly from a URL.</p>
+                        <button type="submit" class="btn btn-primary">Load preview</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    }
+
+    @if (Model.Preview is not null && Model.SelectedDictionary is not null)
+    {
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Field mapping</p>
+                    <h2>@Model.Preview.DetectedFormat.ToUpperInvariant() detected</h2>
+                    <p>@Model.Preview.TotalRows rows from @Model.Preview.SourceName</p>
+                </div>
+            </div>
+
+            <form method="post" asp-page-handler="ApplyImport" class="form-panel">
+                <input asp-for="ApplyInput.DictionaryId" type="hidden" />
+                <input asp-for="ApplyInput.SourceName" type="hidden" />
+                <input asp-for="ApplyInput.FormatHint" type="hidden" />
+                <textarea asp-for="ApplyInput.RawContent" hidden></textarea>
+
+                <div class="mapping-grid">
+                    @foreach (var target in Model.MappingTargets)
+                    {
+                        <label>
+                            @target
+                            <select name="ApplyInput.@target">
+                                <option value="">Do not map</option>
+                                @foreach (var column in Model.Preview.Columns)
+                                {
+                                    if (Model.GetMappingValue(target) == column)
+                                    {
+                                        <option value="@column" selected="selected">@column</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@column">@column</option>
+                                    }
+                                }
+                            </select>
+                        </label>
+                    }
+                </div>
+
+                <div class="import-preview-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                @foreach (var column in Model.Preview.Columns)
+                                {
+                                    <th>@column</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in Model.Preview.SampleRows)
+                            {
+                                <tr>
+                                    @foreach (var column in Model.Preview.Columns)
+                                    {
+                                        <td>@row[column]</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Apply import</button>
+            </form>
+        </section>
+    }
+</section>

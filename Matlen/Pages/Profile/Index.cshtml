@@ -1,0 +1,47 @@
+@page
+@model Matlen.Pages.Profile.IndexModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">Profile</p>
+            <h1>Your learning controls</h1>
+        </div>
+    </div>
+
+    <form method="post" class="form-panel">
+        <div class="form-row">
+            <label>
+                Your language
+                <input asp-for="Input.NativeLanguage" />
+            </label>
+            <label>
+                Learning language
+                <input asp-for="Input.LearningLanguage" />
+            </label>
+        </div>
+        <div class="form-row">
+            <label>
+                Course size
+                <input asp-for="Input.CourseSize" min="10" max="100" />
+            </label>
+            <label>
+                New words per course
+                <input asp-for="Input.NewWordsPerCourse" />
+            </label>
+            <label>
+                Review focus
+                <input asp-for="Input.ReviewBoost" />
+            </label>
+        </div>
+        <label class="checkbox-row">
+            <input asp-for="Input.RepeatIncorrectWordsInCourse" type="checkbox" />
+            Ask incorrect words one more time at the end of the same course
+        </label>
+        <p class="form-help">Course size: default 20 words, minimum 10, maximum 100.</p>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</section>

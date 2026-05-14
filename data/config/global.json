@@ -1,0 +1,23 @@
+{
+  "schema": "matlen.v1",
+  "generatedAtUtc": "2026-05-11T12:24:13.7243414+00:00",
+  "database": "matlen.db",
+  "templatePath": "template",
+  "dictionaries": [
+    {
+      "Id": "029cf44b-e661-41f6-b872-c8a0eba0bdf2",
+      "Name": "English Basics",
+      "SourceLanguage": "Englisch",
+      "TargetLanguage": "Deutsch",
+      "IsActive": true,
+      "WordCount": 370167
+    }
+  ],
+  "users": [
+    {
+      "Id": "237a1817-9406-44f6-99f3-b88ab8b9ee2c",
+      "UserName": "Matthias",
+      "Role": "admin"
+    }
+  ]
+}

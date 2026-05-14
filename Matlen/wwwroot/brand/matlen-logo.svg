@@ -1,0 +1,13 @@
+<svg width="420" height="120" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="420" height="120" rx="28" fill="transparent"/>
+  <path d="M41 82C34 75 35 58 39 42C44 21 55 13 64 15C74 17 73 37 71 54C69 68 68 78 73 79C79 80 91 62 109 37C125 15 139 8 148 12C158 17 157 36 154 56C151 77 145 95 138 108"
+        stroke="#14B8C4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167 92H188L201 53L215 92H235L208 28H195L167 92Z" fill="#2F3742"/>
+  <text x="244" y="92"
+        fill="#2F3742"
+        font-family="'Aptos', 'Segoe UI', sans-serif"
+        font-size="54"
+        font-weight="800"
+        letter-spacing="5">TLEN</text>
+  <path d="M224 101H386" stroke="#DCEEE6" stroke-width="4" stroke-linecap="round"/>
+</svg>

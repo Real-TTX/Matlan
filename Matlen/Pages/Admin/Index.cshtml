@@ -1,0 +1,41 @@
+@page
+@model Matlen.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<section class="dashboard-stack">
+    <div class="hero-card">
+        <p class="eyebrow">Admin</p>
+        <h1>Manage instead of searching</h1>
+        <p>Everything important for dictionaries and users in one place.</p>
+    </div>
+
+    <section class="admin-grid">
+        <a class="admin-tile panel" asp-page="/Admin/Dictionaries">
+            <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5A2.5 2.5 0 0 0 17.5 16H4z" />
+                    <path d="M6 3v13" />
+                    <path d="M9.5 7H16" />
+                    <path d="M9.5 11H16" />
+                </svg>
+            </span>
+            <strong>Dictionaries</strong>
+            <span>Import and maintain</span>
+        </a>
+
+        <a class="admin-tile panel" asp-page="/Admin/Users">
+            <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
+                    <circle cx="9.5" cy="7" r="3.5" />
+                    <path d="M19 8v6" />
+                    <path d="M22 11h-6" />
+                </svg>
+            </span>
+            <strong>Users</strong>
+            <span>Manage admins and learners</span>
+        </a>
+    </section>
+</section>
