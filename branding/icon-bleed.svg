@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Matlen: zwei Sprechblasen in zwei Sprachen: hinten die Fremdsprache, vorn die Übersetzung. Icon system (Matthix.Apps proposals/icon-system): main colour #4D9B61. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#7AB679"/>
+      <stop offset="1" stop-color="#297B42"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E7F4E9"/>
+    </linearGradient>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#013916" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="url(#tile)"/>
+  <path d="M68 52H144Q164 52 164 72V108Q164 128 144 128H92L70 146V128Q48 126 48 106V72Q48 52 68 52Z" fill="#FFFFFF" fill-opacity="0.4"/>
+  <rect x="68" y="76" width="64" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.72"/>
+  <rect x="68" y="96" width="40" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.72"/>
+  <path d="M112 102H188Q208 102 208 122V162Q208 182 188 182H186V202L164 182H112Q92 182 92 162V122Q92 102 112 102Z" fill="url(#paper)" filter="url(#lift)"/>
+  <rect x="112" y="126" width="72" height="11" rx="5.5" fill="#095D2A" fill-opacity="0.72"/>
+  <rect x="112" y="148" width="48" height="11" rx="5.5" fill="#095D2A" fill-opacity="0.4"/>
+</svg>
