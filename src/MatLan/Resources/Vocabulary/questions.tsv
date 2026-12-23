@@ -1,0 +1,21 @@
+key	pos	de	en	es	fr	it	de_ex	en_ex	es_ex	fr_ex	it_ex
+who	word	wer	who	quién	qui	chi	*Wer* ist dieser Mann?	*Who* is that man?	¿*Quién* es ese hombre?	*Qui* est cet homme ?	*Chi* è quell'uomo?
+what	word	was	what	qué	que / quoi	che cosa / cosa	*Was* möchtest du trinken?	*What* would you like to drink?	¿*Qué* quieres beber?	*Que* veux-tu boire ?	*Che cosa* vuoi bere?
+where	word	wo	where	dónde	où	dove	*Wo* sind meine Schlüssel?	*Where* are my keys?	¿*Dónde* están mis llaves?	*Où* sont mes clés ?	*Dove* sono le mie chiavi?
+when	word	wann	when	cuándo	quand	quando	*Wann* kommt der nächste Zug?	*When* does the next train arrive?	¿*Cuándo* llega el próximo tren?	*Quand* arrive le prochain train ?	*Quando* arriva il prossimo treno?
+why	word	warum	why	por qué	pourquoi	perché	*Warum* weint das Kind?	*Why* is the child crying?	¿*Por qué* llora el niño?	*Pourquoi* est-ce que l'enfant pleure ?	*Perché* piange il bambino?
+how	word	wie	how	cómo	comment	come	*Wie* geht es dir heute?	*How* are you today?	¿*Cómo* estás hoy?	*Comment* vas-tu aujourd'hui ?	*Come* stai oggi?
+how-much	word	wie viel	how much	cuánto	combien	quanto	*Wie viel* kostet das Brot?	*How much* does the bread cost?	¿*Cuánto* cuesta el pan?	*Combien* coûte le pain ?	*Quanto* costa il pane?
+which	word	welcher	which	cuál	quel	quale	*Welcher* ist dein Koffer?	*Which* is your suitcase?	¿*Cuál* es tu maleta?	*Quelle* est ta valise ?	*Qual* è la tua valigia?
+and	word	und	and	y	et	e	Meine Mutter *und* mein Vater sind zu Hause.	My mother *and* my father are at home.	Mi madre *y* mi padre están en casa.	Ma mère *et* mon père sont à la maison.	Mia madre *e* mio padre sono a casa.
+or	word	oder	or	o	ou	o	Möchtest du Tee *oder* Kaffee?	Would you like tea *or* coffee?	¿Quieres té *o* café?	Tu veux du thé *ou* du café ?	Vuoi un tè *o* un caffè?
+but	word	aber	but	pero	mais	ma	Das Haus ist klein, *aber* schön.	The house is small *but* beautiful.	La casa es pequeña, *pero* bonita.	La maison est petite, *mais* belle.	La casa è piccola, *ma* bella.
+because	word	weil	because	porque	parce que	perché	Ich esse etwas, *weil* ich Hunger habe.	I am eating something *because* I am hungry.	Como algo *porque* tengo hambre.	Je mange quelque chose *parce que* j'ai faim.	Mangio qualcosa *perché* ho fame.
+not	adv	nicht	not	no	pas / ne … pas	non	Das ist *nicht* mein Auto.	This is *not* my car.	Este *no* es mi coche.	Ce n'est *pas* ma voiture.	Questa *non* è la mia macchina.
+with	word	mit	with	con	avec	con	Ich fahre *mit* meiner Schwester in Urlaub.	I am going on holiday *with* my sister.	Voy de vacaciones *con* mi hermana.	Je pars en vacances *avec* ma sœur.	Vado in vacanza *con* mia sorella.
+without	word	ohne	without	sin	sans	senza	Paul trinkt seinen Kaffee *ohne* Zucker.	Paul drinks his coffee *without* sugar.	Paul toma el café *sin* azúcar.	Paul boit son café *sans* sucre.	Paul beve il caffè *senza* zucchero.
+for	word	für	for	para	pour	per	Dieses Geschenk ist *für* dich.	This present is *for* you.	Este regalo es *para* ti.	Ce cadeau est *pour* toi.	Questo regalo è *per* te.
+also	adv	auch	also	también	aussi	anche	Anna spricht Deutsch und *auch* Englisch.	Anna speaks German and *also* English.	Anna habla alemán y *también* inglés.	Anna parle allemand et *aussi* anglais.	Anna parla tedesco e *anche* inglese.
+very	adv	sehr	very	muy	très	molto	Das Essen ist *sehr* gut.	The food is *very* good.	La comida está *muy* buena.	Le repas est *très* bon.	Il cibo è *molto* buono.
+always	adv	immer	always	siempre	toujours	sempre	Mein Zug hat *immer* Verspätung.	My train is *always* late.	Mi tren *siempre* llega tarde.	Mon train est *toujours* en retard.	Il mio treno è *sempre* in ritardo.
+never	adv	nie	never	nunca	jamais	mai	Paul trinkt *nie* Alkohol.	Paul *never* drinks alcohol.	Paul *nunca* bebe alcohol.	Paul ne boit *jamais* d'alcool.	Paul non beve *mai* alcolici.

@@ -1,0 +1,44 @@
+@page "/Decks/{deckId:long}/Share"
+@model MatLan.Pages.Decks.ShareModel
+@{
+    var d = Model.Deck;
+    ViewData["Title"] = L["Decks.Share"].Value;
+    ViewData["ActiveNav"] = "decks";
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Decks.Title"].Value, "/Decks"), (d.Name, $"/Decks/{d.Id}"), (L["Decks.Share"].Value, null) };
+    ViewData["Width"] = "narrow";
+}
+
+<form method="post">
+    <div class="mat-card">
+        <div class="mat-card__body mat-form">
+            @if (!d.ShareOn)
+            {
+                <p>@L["Share.Text"]</p>
+            }
+            else
+            {
+                <p class="ml-muted">@L["Share.On.Text"]</p>
+                <div class="ml-copyrow">
+                    <input class="mat-input mat-mono" type="text" id="share-link" readonly value="@Model.Link" aria-label="@L["Share.Link"]" data-select-all />
+                    <button type="button" class="mat-btn mat-btn--secondary mat-btn--icon" data-copy="#share-link" aria-label="@L["Common.Copy"]" data-tip="@L["Common.Copy"]">@Ui.Icon("copy")</button>
+                    <button type="button" class="mat-btn mat-btn--secondary mat-btn--icon" data-web-share data-share-title="@d.Name" data-share-url="@Model.Link" aria-label="@L["Decks.Share"]" data-tip="@L["Decks.Share"]" hidden>@Ui.Icon("share")</button>
+                </div>
+                <div class="ml-qr"><img class="ml-qr__img" src="/d/@d.Token/qr.svg" alt="@L["Share.Qr"]" width="240" height="240" /></div>
+            }
+        </div>
+    </div>
+    <div class="mat-btn-row ml-btn-row">
+        @if (!d.ShareOn)
+        {
+            <button type="submit" class="mat-btn mat-btn--primary" asp-page-handler="On">@Ui.Icon("link")<span>@L["Share.On"]</span></button>
+            <a class="mat-btn mat-btn--secondary" href="/Decks/@d.Id">@Ui.Icon("back")<span>@L["Common.Back"]</span></a>
+        }
+        else
+        {
+            <a class="mat-btn mat-btn--secondary" href="/Decks/@d.Id">@Ui.Icon("back")<span>@L["Common.Back"]</span></a>
+            <button type="submit" class="mat-btn mat-btn--ghost" asp-page-handler="Renew" data-confirm="@L["Share.Renew.Confirm"]" data-confirm-ok="@L["Share.Renew"]">@Ui.Icon("refresh")<span>@L["Share.Renew"]</span></button>
+            <span class="mat-btn-row__spacer"></span>
+            <button type="submit" class="mat-btn mat-btn--danger" asp-page-handler="Off">@Ui.Icon("x")<span>@L["Share.Off"]</span></button>
+        }
+    </div>
+</form>

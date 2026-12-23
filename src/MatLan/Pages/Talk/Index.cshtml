@@ -1,0 +1,48 @@
+@page "/Talk"
+@model MatLan.Pages.Talk.IndexModel
+@{
+    ViewData["Title"] = L["Talk.Title"].Value;
+    ViewData["PageSub"] = Model.Ai ? L["Talk.Sub", Model.Language.Name].Value : null;
+}
+
+@if (!Model.Ai)
+{
+    <div class="mat-empty mat-empty--first">
+        <span class="mat-empty__icon">@Ui.Icon("message-circle")</span>
+        <div class="mat-empty__title">@L["Talk.None"]</div>
+        <p>@L[Model.IsAdmin ? "Talk.None.Text" : "Talk.None.Ask"]</p>
+        @if (Model.IsAdmin) { <a class="mat-btn mat-btn--primary" href="/Admin/Ai">@Ui.Icon("sparkles")<span>@L["Talk.None.Admin"]</span></a> }
+    </div>
+}
+else
+{
+    <form method="post" class="ml-scenes" data-scenes>
+        @foreach (var s in TalkService.Scenes)
+        {
+            <button type="submit" class="ml-scene" name="scene" value="@s.Id">
+                <span class="ml-topic__icon">@Ui.Icon(s.Icon)</span>
+                <strong>@L["Talk.Scene." + s.Id]</strong>
+                <span class="mat-badge mat-badge--soft">@s.Level</span>
+            </button>
+        }
+    </form>
+}
+
+@if (Model.Items.Count > 0)
+{
+    <section class="ml-section" aria-labelledby="talk-before">
+        <h2 class="ml-section-title" id="talk-before">@L["Talk.Before"]</h2>
+        <div class="mat-card mat-card--flush">
+            <ul class="ml-rows">
+                @foreach (var d in Model.Items)
+                {
+                    <li><a class="ml-row" href="/Talk/@d.Id"><span class="mat-item__tile">@Ui.Icon("message-circle")</span><span class="ml-row__text"><strong>@d.Title</strong><small>@Dates.Stamp(d.UpdateDate, Model.Zone)</small></span>@Ui.Icon("chevron-right", "ml-row__chev")</a></li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script type="module" src="~/js/learn/talk.js" asp-append-version="true"></script>
+}

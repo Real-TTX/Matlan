@@ -1,0 +1,57 @@
+@page "/Words/{id:long}"
+@model MatLan.Pages.Words.WordModel
+@{
+    var w = Model.Word;
+    var own = Model.Deck.TopicId is null;
+    ViewData["Title"] = w.Term;
+    ViewData["OwnHead"] = true;
+    ViewData["Width"] = "narrow";
+    ViewData["Crumbs"] = new List<(string, string?)> { (Model.Deck.Name, $"/Decks/{Model.Deck.Id}"), (w.Term, null) };
+}
+
+<article class="mat-card ml-entry" data-word="@w.Id">
+    <div class="ml-entry__head">
+        <div>
+            <h1 lang="@Model.Language.Code">@w.Term</h1>
+            <p class="ml-entry__meaning" lang="@Model.Native.Code">@w.Meaning</p>
+        </div>
+        <button type="button" class="mat-btn mat-btn--secondary mat-btn--icon mat-btn--lg" data-speak="@w.Term" data-speak-lang="@Model.Language.Voice" aria-label="@L["Words.Listen", w.Term]" hidden>@Ui.Icon("speaker")</button>
+    </div>
+
+    @if (w.Example.Length > 0)
+    {
+        <div class="ml-entry__example">
+            <p lang="@Model.Language.Code">@Ui.Marked(w.Example)<button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" data-speak="@w.Example.Replace("*", "")" data-speak-lang="@Model.Language.Voice" aria-label="@L["Words.Listen.Example"]" hidden>@Ui.Icon("speaker")</button></p>
+            @if (w.ExampleMeaning.Length > 0) { <p class="ml-muted" lang="@Model.Native.Code">@w.ExampleMeaning</p> }
+        </div>
+    }
+    @if (w.Note.Length > 0) { <p class="ml-entry__note">@Ui.Icon("bulb")<span>@w.Note</span></p> }
+
+    <dl class="ml-facts">
+        <div><dt>@L["Words.Strength"]</dt><dd><span class="ml-strength ml-strength--@(Model.Card?.IsKnown == true ? "known" : Model.Strength.ToString().ToLowerInvariant())" aria-hidden="true"><i></i><i></i><i></i></span>@L[Model.Card?.IsKnown == true ? "Strength.Known" : "Strength." + Model.Strength]</dd></div>
+        <div><dt>@L["Words.Next"]</dt><dd>@Model.NextTime</dd></div>
+        @if (Model.Card is { Reviews: > 0 } card)
+        {
+            <div><dt>@L["Words.Asked"]</dt><dd>@card.Reviews</dd></div>
+            <div><dt>@L["Words.Lapses"]</dt><dd>@card.Lapses</dd></div>
+        }
+    </dl>
+
+    <div class="ml-entry__marks">
+        <button type="button" class="mat-btn mat-btn--secondary ml-star" data-mark="favorite" aria-pressed="@(Model.Card?.IsFavorite == true ? "true" : "false")">@Ui.Icon("star")<span>@L["Common.Favorite"]</span></button>
+        <button type="button" class="mat-btn mat-btn--secondary ml-known" data-mark="known" aria-pressed="@(Model.Card?.IsKnown == true ? "true" : "false")" data-tip="@L["Words.Known.Hint"]">@Ui.Icon("check")<span>@L["Words.Known"]</span></button>
+        @if (Model.Ai)
+        {
+            <button type="button" class="mat-btn mat-btn--secondary" data-explain="@w.Id">@Ui.Icon("sparkles")<span>@L["Words.Explain"]</span></button>
+        }
+    </div>
+    <div class="ml-explain" data-explain-text role="status" hidden></div>
+</article>
+
+<div class="mat-btn-row ml-btn-row">
+    @if (own)
+    {
+        <a class="mat-btn mat-btn--primary" href="/Decks/@Model.Deck.Id/Word?id=@w.Id">@Ui.Icon("edit")<span>@L["Common.Edit"]</span></a>
+    }
+    <a class="mat-btn mat-btn--secondary" href="/Decks/@Model.Deck.Id">@Ui.Icon("back")<span>@L["Common.Back"]</span></a>
+</div>

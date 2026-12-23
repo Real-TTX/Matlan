@@ -1,16 +1,51 @@
+# MatLan - Release (branch main, image :latest)
+#   docker compose up -d        ->  http://localhost:8070
+# The first account that registers is the administrator. No variable is needed: MatLan does its whole job without them.
+# Mattiverse connects the rest by itself (see README); Administration -> Connections shows what is connected.
+name: matlan
+
 services:
-  matlen:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: matlen
-    ports:
-      - "8070:8080"
-    environment:
-      ASPNETCORE_ENVIRONMENT: Production
-      Storage__DataPath: /app/data
-      Storage__TemplatePath: /app/template
-    volumes:
-      - ./data:/app/data
-      - ./template:/app/template
+  web:
+    image: ghcr.io/real-ttx/matlan:latest
     restart: unless-stopped
+    ports:
+      - "8070:8070"
+    volumes:
+      - web-data:/data
+    # Optional, none of them is needed; Mattiverse sets them when it installs MatLan:
+    # environment:
+    #   MAT_API_KEY: ""                    # the key of /api/* (platform contract)
+    #   MAT_PUBLIC_URL: ""                 # https://lan.example.com: public address (shared links); fixed on Administration -> System while set
+    #   MAT_FRAME_ANCESTORS: ""            # origins that may show MatLan in a frame (Mattiverse)
+    #   MATLAN_TRUSTED_PROXIES: ""        # addresses/networks of the reverse proxy whose X-Forwarded-* count (default: localhost and private networks, without Host)
+    #   MATIDENTITY_AUTHORITY: ""          # https://id.example.com: sign-in through MatIdentity (identity.oidc)
+    #   MATIDENTITY_CLIENT_ID: "matlan"
+    #   MATIDENTITY_CLIENT_SECRET: ""
+    #   MATIDENTITY_INTERNAL_URL: ""       # http://matidentity:2300 inside Docker
+    #   MATAI_URL: ""                      # http://matai:2310/v1: the AI through MatAi (ai.openai) when no own profile is set up
+    #   MATAI_KEY: ""
+    #   MATAI_MODEL: "default"
+    #   MATLAN_AI_OPERATOR: ""            # the operator's instruction to the AI (the outermost layer)
+    #   MATLAN_ADMIN_PASSWORD: ""         # a headless install: the administrator admin@matlan.local is created with it
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: matlan
+      POSTGRES_USER: matlan
+      POSTGRES_PASSWORD: matlan
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matlan -d matlan"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  web-data:
+  db-data:

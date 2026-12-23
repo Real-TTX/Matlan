@@ -1,0 +1,19 @@
+@page "/Account/Languages/Edit"
+@model MatLan.Pages.Account.Learning.EditModel
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Settings.Title"].Value, "/Account"), (L["Languages.Title"].Value, "/Account/Languages"), (Model.Name, null) };
+    ViewData["Width"] = "narrow";
+}
+
+<form class="mat-form" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__body mat-form">
+            <ml-field name="Goal" kind="radios" label="@L["Languages.Goal"]" value="@Model.Goal" options="MatLan.Pages.Learning.NewModel.Goals" />
+            <ml-field name="Mode" kind="radios" label="@L["Languages.Mode"]" value="@Model.Mode" options="Model.Modes" />
+            <ml-field name="Sound" kind="switch" label="@L["Languages.Sound"]" value="@Model.Sound.ToString()" hint="@L["Languages.Sound.Hint"]" />
+        </div>
+    </div>
+    <ml-buttons save="@L["Common.Save"]" back="/Account/Languages" delete-handler="Delete" delete-label="@L["Languages.Delete"]" delete-confirm="@L["Languages.DeleteConfirm", Model.Name]" />
+</form>

@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "MatLan",
+  "short_name": "MatLan",
+  "description": "Learn languages, a little every day. Sprachen lernen, jeden Tag ein bisschen.",
+  "start_url": "/Today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e3eee6",
+  "theme_color": "#418251",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Learn / Lernen", "url": "/Learn", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Topics / Themen", "url": "/Topics", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

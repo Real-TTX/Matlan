@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MatLan/MatLan.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MatLan.Tests/MatLan.Tests.csproj" />
+  </Folder>
+</Solution>

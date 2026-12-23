@@ -1,0 +1,12 @@
+# MatLan
+
+> MatLan is a self-hosted web app for learning the words of a language in a few minutes a day.
+
+- 40 built-in topics with 800 words and example sentences for German, English, Spanish, French and Italian (levels A1 to B1).
+- Own lists in 25 languages: typed, pasted (Excel, Anki, Quizlet), from a photo, a text or a topic (with an AI the operator connects).
+- Spaced repetition: a word comes back just before it would be forgotten. Exercises: choose, listen, fill the gap, order a sentence, write, or plain flash cards.
+- Conversations with an AI in everyday scenes, with corrections.
+- Works offline as an installed web app; answers are sent when the network is back.
+- One Docker image (ASP.NET Core, PostgreSQL), interface in German and English, sign-in with e-mail or OpenID Connect (MatIdentity).
+
+Source: https://github.com/Real-TTX/Matlan

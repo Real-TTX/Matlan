@@ -1,0 +1,32 @@
+@page "/Talk/{id:long}"
+@model MatLan.Pages.Talk.DialogueModel
+@{
+    ViewData["Title"] = Model.Dialogue.Title;
+    ViewData["OwnHead"] = true;
+    ViewData["Width"] = "narrow";
+    ViewData["PageClass"] = "ml-talk-page";
+    ViewData["NoLearnButton"] = true;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Talk.Title"].Value, "/Talk"), (Model.Dialogue.Title, null) };
+    var messages = System.Text.Json.JsonSerializer.Serialize(Model.Messages, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+}
+
+@section TopActions {
+    <form method="post" asp-page-handler="Delete" class="ml-inline">
+        <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon" aria-label="@L["Talk.Delete"]" data-tip="@L["Talk.Delete"]" data-confirm="@L["Talk.DeleteConfirm"]" data-confirm-ok="@L["Common.Delete"]">@Ui.Icon("trash")</button>
+    </form>
+}
+
+<h1 class="mat-sr-only">@Model.Dialogue.Title</h1>
+<div class="ml-talk" data-talk="@Model.Dialogue.Id" data-voice="@Model.Language.Voice" data-language="@Model.Language.Code" data-native="@Model.Native.Code">
+    <ol class="ml-talk__messages" data-talk-messages aria-live="polite"></ol>
+    <div class="ml-talk__ideas" data-talk-ideas></div>
+    <form class="ml-talk__say" data-talk-say>
+        <textarea class="mat-textarea" rows="1" maxlength="@TalkService.MaxMessage" placeholder="@L["Talk.Placeholder", Model.Language.Name]" aria-label="@L["Talk.Placeholder", Model.Language.Name]" autocomplete="off" enterkeyhint="send"></textarea>
+        <button type="submit" class="mat-btn mat-btn--primary mat-btn--icon" aria-label="@L["Talk.Send"]" data-tip="@L["Talk.Send"]">@Ui.Icon("send")</button>
+    </form>
+</div>
+<script type="application/json" id="ml-talk-messages">@Html.Raw(messages)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/learn/talk.js" asp-append-version="true"></script>
+}

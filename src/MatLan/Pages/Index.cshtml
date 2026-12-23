@@ -1,0 +1,51 @@
+@page "/"
+@model MatLan.Pages.IndexModel
+@{
+    Layout = "_LayoutAuth";
+    ViewData["Title"] = Ui.AppName;
+    ViewData["Index"] = true;
+    ViewData["AuthClass"] = "ml-landing";
+}
+@* The start page for a visitor: what MatLan is, a question of the trainer as a picture (plain markup, nothing to operate) and what the app does. *@
+
+<section class="ml-hero">
+    <div class="ml-hero__text">
+        <span class="ml-hero__kicker">@Ui.Logo("md")<span>@Ui.AppName</span></span>
+        <h1>@L["Landing.Title"]</h1>
+        <p class="ml-hero__lead">@L["Landing.Lead"]</p>
+        <div class="mat-btn-row mat-btn-row--plain ml-hero__actions">
+            @if (Model.RegistrationOpen)
+            {
+                <a class="mat-btn mat-btn--primary mat-btn--lg" href="/Account/Register">@Ui.Icon("rocket")<span>@L["Landing.Register"]</span></a>
+                <a class="mat-btn mat-btn--secondary mat-btn--lg" href="/Account/Login">@Ui.Icon("login")<span>@L["Account.Login.Title"]</span></a>
+            }
+            else
+            {
+                <a class="mat-btn mat-btn--primary mat-btn--lg" href="/Account/Login">@Ui.Icon("login")<span>@L["Account.Login.Title"]</span></a>
+            }
+        </div>
+    </div>
+    <figure class="ml-hero__demo" role="img" aria-label="@L["Landing.DemoAlt"]">
+        <div class="ml-demo" aria-hidden="true">
+            <div class="ml-demo__bar"><span></span></div>
+            <p class="ml-demo__ask">@L["Landing.Demo.Ask"]</p>
+            <p class="ml-demo__term" lang="es">la manzana</p>
+            <ul class="ml-demo__options">
+                <li>@L["Landing.Demo.A"]</li>
+                <li class="is-right">@L["Landing.Demo.B"]@Ui.Icon("check")</li>
+                <li>@L["Landing.Demo.C"]</li>
+                <li>@L["Landing.Demo.D"]</li>
+            </ul>
+            <p class="ml-demo__example" lang="es">Como una <mark>manzana</mark> cada día.</p>
+        </div>
+    </figure>
+</section>
+
+<section class="ml-features" aria-label="@L["Landing.Features"]">
+    <div class="mat-card"><div class="mat-card__body"><h2>@Ui.Icon("clock")@L["Landing.Portion.Title"]</h2><p>@L["Landing.Portion.Text"]</p></div></div>
+    <div class="mat-card"><div class="mat-card__body"><h2>@Ui.Icon("refresh")@L["Landing.Repeat.Title"]</h2><p>@L["Landing.Repeat.Text"]</p></div></div>
+    <div class="mat-card"><div class="mat-card__body"><h2>@Ui.Icon("map")@L["Landing.Topics.Title"]</h2><p>@L["Landing.Topics.Text"]</p></div></div>
+    <div class="mat-card"><div class="mat-card__body"><h2>@Ui.Icon("camera")@L["Landing.Own.Title"]</h2><p>@L["Landing.Own.Text"]</p></div></div>
+    <div class="mat-card"><div class="mat-card__body"><h2>@Ui.Icon("message-circle")@L["Landing.Talk.Title"]</h2><p>@L["Landing.Talk.Text"]</p></div></div>
+    <div class="mat-card"><div class="mat-card__body"><h2>@Ui.Icon("smartphone")@L["Landing.Pwa.Title"]</h2><p>@L["Landing.Pwa.Text"]</p></div></div>
+</section>

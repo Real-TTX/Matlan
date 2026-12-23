@@ -1,0 +1,14 @@
+@model WordListModel
+@* The words of a list as rows: listen, the word and its meaning, how well it sits, the star. The page with everything about a word is one click away. *@
+<ul class="ml-words" data-words>
+    @foreach (var w in Model.Rows)
+    {
+        <li class="ml-word @(w.Known ? "is-known" : "")" data-word="@w.Id">
+            <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm ml-word__speak" data-speak="@w.Term" data-speak-lang="@Model.Voice" aria-label="@L["Words.Listen", w.Term]" hidden>@Ui.Icon("speaker")</button>
+            <a class="ml-word__text" href="/Words/@w.Id"><strong lang="@Model.Language">@w.Term</strong><span>@w.Meaning</span>@if (Model.ShowDeck) { <small>@w.DeckName</small> }</a>
+            @{ var state = w.Known ? "known" : w.Strength.ToString().ToLowerInvariant(); var label = L[w.Known ? "Strength.Known" : "Strength." + w.Strength].Value; }
+            <span class="ml-strength ml-strength--@state" title="@label"><i></i><i></i><i></i><span class="mat-sr-only">@label</span></span>
+            <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm ml-star" data-mark="favorite" aria-pressed="@(w.Favorite ? "true" : "false")" aria-label="@L["Words.Star", w.Term]" data-tip="@L["Common.Favorite"]">@Ui.Icon("star")</button>
+        </li>
+    }
+</ul>

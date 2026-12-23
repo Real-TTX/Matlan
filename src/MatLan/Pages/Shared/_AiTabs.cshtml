@@ -1,0 +1,7 @@
+@model string
+@* The areas of the AI administration (tabs): the settings and limits, the profiles (connections), the runs. Each tab is a page of its own. *@
+<ml-tabs label="@L["Ai.Title"]">
+    <ml-tab href="/Admin/Ai" active="@(Model == "general")">@L["Ai.Tab.General"]</ml-tab>
+    <ml-tab href="/Admin/Ai/Profiles" active="@(Model == "profiles")">@L["Ai.Tab.Profiles"]</ml-tab>
+    <ml-tab href="/Admin/Ai/Runs" active="@(Model == "runs")">@L["Ai.Tab.Runs"]</ml-tab>
+</ml-tabs>

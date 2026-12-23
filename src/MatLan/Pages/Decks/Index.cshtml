@@ -1,0 +1,41 @@
+@page "/Decks"
+@model MatLan.Pages.Decks.IndexModel
+@{
+    ViewData["Title"] = L["Decks.Title"].Value;
+}
+
+<div class="mat-list">
+    <partial name="_Toolbar" model="Model.Toolbar" />
+
+    @if (Model.Items.Count == 0)
+    {
+        var none = Model.Toolbar.Total == 0;
+        <partial name="_Empty" model="@(new EmptyStateModel("list", L[none ? "Decks.None" : "Decks.NoMatch"].Value, L[none ? "Decks.None.Text" : "Lists.ChangeTools"].Value, none, "/Decks/Edit", L["Decks.New"].Value, Model.Toolbar.UrlReset()))" />
+    }
+    else
+    {
+        <ml-table caption="@L["Decks.Title"]">
+            <thead><tr><th scope="col">@L["Decks.One"]</th><th scope="col">@L["Decks.Learned"]</th><th scope="col" class="mat-num">@L["Decks.Due"]</th><th scope="col"><span class="mat-sr-only">@L["Common.Actions"]</span></th></tr></thead>
+            <tbody>
+                @foreach (var d in Model.Items)
+                {
+                    <tr>
+                        <td data-label="@L["Decks.One"]"><div class="mat-table__name"><span class="mat-item__tile mat-item__tile--accent">@Ui.Icon("list")</span><span><a href="/Decks/@d.Id">@d.Name</a><small>@Ui.WordCount(d.Words)@if (d.ShareOn) { <text> · @L["Decks.Shared"]</text> }</small></span></div></td>
+                        <td data-label="@L["Decks.Learned"]"><span class="ml-cell-meter"><span class="mat-meter"><span class="mat-meter__fill" data-value="@d.Percent"></span></span><small>@d.Started/@d.Words</small></span></td>
+                        <td data-label="@L["Decks.Due"]" class="mat-num">@d.Due</td>
+                        <td class="mat-table__cell-actions"><div class="mat-table__actions">
+                            @if (d.Words > 0) { <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Learn?deck=@d.Id" aria-label="@L["Decks.LearnNamed", d.Name]" data-tip="@L["Learn.Title"]">@Ui.Icon("play")</a> }
+                            <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Decks/Edit?id=@d.Id" aria-label="@L["Common.EditNamed", d.Name]" data-tip="@L["Common.Edit"]">@Ui.Icon("edit")</a>
+                        </div></td>
+                    </tr>
+                }
+            </tbody>
+        </ml-table>
+    }
+
+    <partial name="_Pager" model="Model.Pager" />
+
+    <div class="mat-actions">
+        <a class="mat-btn mat-btn--primary" href="/Decks/Edit">@Ui.Icon("plus")<span>@L["Decks.New"]</span></a>
+    </div>
+</div>

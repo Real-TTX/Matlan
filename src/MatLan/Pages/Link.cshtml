@@ -1,0 +1,52 @@
+@page "/d/{token:guid}"
+@model MatLan.Pages.LinkModel
+@{
+    Layout = "_LayoutPublic";
+    var d = Model.Deck;
+    ViewData["Title"] = d?.Name ?? L["Shared.Gone"].Value;
+}
+
+@section Head {
+    @if (Model.Deck is { } shared)
+    {
+        var description = L["Shared.Sub", shared.Words.Count, LearnLanguages.Get(shared.Language).Name, LearnLanguages.Get(shared.NativeLanguage).Name].Value;
+        <meta name="description" content="@description" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="@Ui.AppName" />
+        <meta property="og:title" content="@shared.Name" />
+        <meta property="og:description" content="@description" />
+    }
+}
+
+@if (d is null)
+{
+    <div class="mat-empty mat-empty--first">
+        <span class="mat-empty__icon">@Ui.Icon("link")</span>
+        <h1 class="mat-empty__title">@L["Shared.Gone"]</h1>
+        <p>@L["Shared.Gone.Text"]</p>
+    </div>
+}
+else
+{
+    var language = LearnLanguages.Get(d.Language);
+    <div class="mat-page__head"><div class="mat-page__title">
+        <h1>@d.Name</h1>
+        <p class="mat-page__sub">@L["Shared.Sub", d.Words.Count, language.Name, LearnLanguages.Get(d.NativeLanguage).Name]</p>
+    </div></div>
+    @if (d.Description.Length > 0) { <p>@d.Description</p> }
+    <form method="post" class="mat-btn-row mat-btn-row--plain ml-link-go">
+        <button type="submit" class="mat-btn mat-btn--primary mat-btn--lg">@Ui.Icon("plus")<span>@L[Model.SignedIn ? "Shared.Copy" : "Shared.Copy.SignIn"]</span></button>
+    </form>
+    <div class="mat-card mat-card--flush">
+        <ul class="ml-words">
+            @foreach (var w in d.Words.Take(LinkModel.Shown))
+            {
+                <li class="ml-word">
+                    <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm ml-word__speak" data-speak="@w.Term" data-speak-lang="@language.Voice" aria-label="@L["Words.Listen", w.Term]" hidden>@Ui.Icon("speaker")</button>
+                    <span class="ml-word__text"><strong lang="@d.Language">@w.Term</strong><span lang="@d.NativeLanguage">@w.Meaning</span></span>
+                </li>
+            }
+        </ul>
+    </div>
+    @if (d.Words.Count > LinkModel.Shown) { <p class="ml-muted">@L["Shared.More", d.Words.Count - LinkModel.Shown]</p> }
+}

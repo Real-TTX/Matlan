@@ -1,0 +1,50 @@
+@page "/Languages/New"
+@model MatLan.Pages.Learning.NewModel
+@{
+    ViewData["Title"] = L[Model.First ? "Languages.First" : "Languages.Add"].Value;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L[Model.First ? "Languages.Start" : "Languages.Add"].Value, null) };
+    ViewData["Width"] = "narrow";
+    ViewData["NoLearnButton"] = true;
+
+    void Cards(IEnumerable<LearnLanguage> languages)
+    {
+        <div class="ml-langs">
+            @foreach (var l in languages)
+            {
+                <label class="mat-choice ml-lang-card">
+                    <input type="radio" name="Language" value="@l.Code" checked="@(l.Code == Model.Language)" />
+                    <span class="ml-lang-code" aria-hidden="true">@l.Code</span>
+                    <span class="mat-choice__text"><strong>@l.Name</strong><small lang="@l.Code">@l.Own</small></span>
+                </label>
+            }
+        </div>
+    }
+}
+
+<form class="mat-form" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__body mat-form">
+            <fieldset class="mat-fieldset" id="Language">
+                <legend class="mat-label">@L["Languages.Which"]</legend>
+                @{ Cards(Model.BuiltIn); }
+                <details class="ml-more" open="@(Model.Others.Any(l => l.Code == Model.Language))">
+                    <summary>@Ui.Icon("chevron-right")@L["Languages.More"]</summary>
+                    <p class="ml-muted">@L["Languages.More.Hint"]</p>
+                    @{ Cards(Model.Others); }
+                </details>
+            </fieldset>
+            <ml-field name="Native" kind="picker" label="@L["Languages.Native"]" value="@Model.Native" options="Model.NativeChoices" picker="search" />
+            <ml-field name="Level" kind="radios" label="@L["Languages.Level"]" value="@Model.Level" options="Model.LevelChoices" />
+            <ml-field name="Goal" kind="radios" label="@L["Languages.Goal"]" value="@Model.Goal" options="Model.GoalChoices" />
+        </div>
+    </div>
+    @if (Model.First)
+    {
+        <div class="mat-btn-row"><button type="submit" class="mat-btn mat-btn--primary">@Ui.Icon("rocket")<span>@L["Languages.Go"]</span></button></div>
+    }
+    else
+    {
+        <ml-buttons save="@L["Languages.Go"]" save-icon="rocket" back="/Today" />
+    }
+</form>

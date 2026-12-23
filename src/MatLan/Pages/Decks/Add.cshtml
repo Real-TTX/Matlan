@@ -1,0 +1,70 @@
+@page "/Decks/{deck:long}/Add"
+@model MatLan.Pages.Decks.AddModel
+@{
+    ViewData["Title"] = L["Words.Add"].Value;
+    ViewData["ActiveNav"] = "decks";
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Decks.Title"].Value, "/Decks"), (Model.DeckName, $"/Decks/{Model.Deck}"), (L["Words.Add"].Value, null) };
+    ViewData["Width"] = "narrow";
+}
+
+<form class="mat-form" method="post" novalidate data-add>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card" data-add-source>
+        <div class="mat-card__body mat-form">
+            @if (Model.Ai)
+            {
+                <div class="mat-seg ml-seg-wide" role="group" aria-label="@L["Add.From"]">
+                    <button type="button" class="mat-seg__btn" data-add-kind="list" aria-pressed="true">@Ui.Icon("list")<span>@L["Add.List"]</span></button>
+                    <button type="button" class="mat-seg__btn" data-add-kind="photo" aria-pressed="false">@Ui.Icon("camera")<span>@L["Add.Photo"]</span></button>
+                    <button type="button" class="mat-seg__btn" data-add-kind="topic" aria-pressed="false">@Ui.Icon("sparkles")<span>@L["Add.Topic"]</span></button>
+                    <button type="button" class="mat-seg__btn" data-add-kind="text" aria-pressed="false">@Ui.Icon("file-text")<span>@L["Add.Text"]</span></button>
+                </div>
+            }
+
+            <div class="mat-form" data-add-panel="list">
+                <ml-field name="AddList" kind="textarea" rows="7" label="@L["Add.List.Label"]" placeholder="@L["Add.List.Example"]" hint="@L["Add.List.Hint"]" />
+                <label class="mat-dropzone">
+                    @Ui.Icon("upload")<span>@L["Add.List.File"]</span><span class="mat-dropzone__files" data-add-file-name></span>
+                    <input type="file" accept=".csv,.txt,.tsv,text/plain,text/csv" data-add-file="list" />
+                </label>
+            </div>
+            @if (Model.Ai)
+            {
+                <div data-add-panel="photo" hidden>
+                    <label class="mat-dropzone ml-photo">
+                        @Ui.Icon("camera")<span>@L["Add.Photo.Label"]</span><span class="mat-dropzone__files" data-add-file-name></span>
+                        <input type="file" accept="image/jpeg,image/png,image/webp" data-add-file="photo" />
+                    </label>
+                </div>
+                <div data-add-panel="topic" hidden><ml-field name="AddTopic" label="@L["Add.Topic.Label"]" maxlength="300" placeholder="@L["Add.Topic.Example"]" autocomplete="off" /></div>
+                <div data-add-panel="text" hidden><ml-field name="AddText" kind="textarea" rows="8" label="@L["Add.Text.Label", Model.Language.Name]" maxlength="8000" /></div>
+            }
+            <div class="mat-alert mat-alert--danger" role="alert" data-add-error hidden>@Ui.Icon("x-circle")<div class="mat-alert__body"></div></div>
+            <div class="mat-btn-row">
+                <button type="button" class="mat-btn mat-btn--primary" data-add-go>@Ui.Icon("arrow-right")<span>@L["Add.Go"]</span></button>
+                <a class="mat-btn mat-btn--secondary" href="/Decks/@Model.Deck">@Ui.Icon("back")<span>@L["Common.Back"]</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mat-card" data-add-result hidden>
+        <div class="mat-card__head"><h2 class="mat-card__title" tabindex="-1">@L["Add.Choose"]</h2><label class="mat-check ml-all"><input type="checkbox" checked data-add-all /><span class="mat-check__text">@L["Lists.All"]</span></label></div>
+        <ul class="ml-proposal"></ul>
+        <div class="mat-card__body">
+            <input type="hidden" name="Words" />
+            <div class="mat-btn-row">
+                <button type="submit" class="mat-btn mat-btn--primary" data-add-save>@Ui.Icon("save")<span></span></button>
+                <button type="button" class="mat-btn mat-btn--secondary" data-add-back>@Ui.Icon("back")<span>@L["Common.Back"]</span></button>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Ai && Model.IsAdmin)
+{
+    <p class="ml-muted">@L["Add.NoAi"] <a href="/Admin/Ai">@L["Talk.None.Admin"]</a></p>
+}
+
+@section Scripts {
+    <script type="module" src="~/js/learn/add.js" asp-append-version="true"></script>
+}

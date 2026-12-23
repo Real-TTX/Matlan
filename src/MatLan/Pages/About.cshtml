@@ -1,0 +1,44 @@
+@page "/About"
+@model MatLan.Pages.AboutModel
+@{
+    ViewData["Title"] = L["About.Title"].Value;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["About.Title"].Value, null) };
+    ViewData["Width"] = "narrow";
+}
+
+<div class="mat-card">
+    <div class="mat-card__body ml-about">
+        <div class="ml-about__head">
+            @Ui.Logo("lg")
+            <div>
+                <h2>@Ui.AppName</h2>
+                <p>@L["About.Tagline"]</p>
+            </div>
+        </div>
+        <dl class="ml-dl">
+            <dt>@L["About.Version"]</dt><dd class="mat-mono">@AppInfo.Version</dd>
+            <dt>@L["About.Channel"]</dt><dd>@L["About.Channel." + Model.Channel]</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mat-card">
+    <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("sparkles")@L["About.Features"]</h2></div>
+    <div class="mat-card__body">
+        <ul class="ml-kinds">
+            <li>@Ui.Icon("clock")<span><strong>@L["Landing.Portion.Title"]</strong> <span class="ml-muted">@L["Landing.Portion.Text"]</span></span></li>
+            <li>@Ui.Icon("refresh")<span><strong>@L["Landing.Repeat.Title"]</strong> <span class="ml-muted">@L["Landing.Repeat.Text"]</span></span></li>
+            <li>@Ui.Icon("map")<span><strong>@L["Landing.Topics.Title"]</strong> <span class="ml-muted">@L["Landing.Topics.Text"]</span></span></li>
+            <li>@Ui.Icon("camera")<span><strong>@L["Landing.Own.Title"]</strong> <span class="ml-muted">@L["Landing.Own.Text"]</span></span></li>
+            <li>@Ui.Icon("message-circle")<span><strong>@L["Landing.Talk.Title"]</strong> <span class="ml-muted">@L["Landing.Talk.Text"]</span></span></li>
+            <li>@Ui.Icon("smartphone")<span><strong>@L["Landing.Pwa.Title"]</strong> <span class="ml-muted">@L["Landing.Pwa.Text"]</span></span></li>
+        </ul>
+    </div>
+</div>
+
+<div class="mat-card">
+    <div class="mat-card__body">
+        <p>@L["About.Family"]</p>
+        <p class="ml-muted">@L["About.Author"]</p>
+    </div>
+</div>

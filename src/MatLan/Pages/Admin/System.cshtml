@@ -1,0 +1,40 @@
+@page "/Admin/System"
+@model MatLan.Pages.Admin.SystemModel
+@{
+    ViewData["Title"] = L["System.Title"].Value;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Admin.Title"].Value, null), (L["System.Title"].Value, null) };
+}
+
+<div class="mat-cols">
+    <div class="mat-col-12 mat-col-lg-7 ml-stack">
+        <form class="mat-form" method="post" novalidate>
+            <partial name="_FormSummary" model="ViewData.ModelState" />
+            <div class="mat-card">
+                <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("settings")@L["System.Settings"]</h2></div>
+                <div class="mat-card__body mat-form">
+                    <ml-field name="RegistrationOpen" kind="switch" label="@L["System.RegistrationOpen"]" value="@Model.RegistrationOpen.ToString()" hint="@L["System.RegistrationOpen.Hint"]" />
+                    <ml-field name="PublicUrl" kind="url" label="@L["System.PublicUrl"]" value="@Model.PublicUrl" placeholder="https://lan.example.com" optional="@(!Model.PublicUrlFixed)" disabled="@Model.PublicUrlFixed" hint="@L[Model.PublicUrlFixed ? "System.PublicUrl.Fixed" : "System.PublicUrl.Hint"]" />
+                </div>
+            </div>
+            <ml-buttons save="@L["Common.Save"]" back="/Today" />
+        </form>
+    </div>
+    <div class="mat-col-12 mat-col-lg-5 ml-col-below">
+        <div class="mat-card">
+            <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("info")@L["System.About"]</h2></div>
+            <div class="mat-card__body">
+                <dl class="ml-dl">
+                    <dt>@L["System.Version"]</dt><dd class="mat-mono">@AppInfo.Version</dd>
+                    <dt>@L["System.Database"]</dt><dd class="mat-mono">@Model.Database</dd>
+                    <dt>@L["Users.Title"]</dt><dd>@Model.Counts.Users</dd>
+                    <dt>@L["System.Active"]</dt><dd>@Model.Counts.ActiveLast7Days</dd>
+                    <dt>@L["System.Languages"]</dt><dd>@Model.Counts.Languages</dd>
+                    <dt>@L["System.Lists"]</dt><dd>@Model.Counts.Lists</dd>
+                    <dt>@L["System.Words"]</dt><dd>@Model.Counts.WordsLearned</dd>
+                    <dt>@L["System.Reviews"]</dt><dd>@Model.Counts.ReviewsLast7Days</dd>
+                    <dt>@L["System.AiRuns"]</dt><dd>@Model.Counts.AiRunsThisMonth</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

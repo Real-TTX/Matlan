@@ -1,0 +1,35 @@
+@page "/Account/Languages"
+@model MatLan.Pages.Account.Learning.IndexModel
+@{
+    ViewData["Title"] = L["Languages.Title"].Value;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Settings.Title"].Value, "/Account"), (L["Languages.Title"].Value, null) };
+}
+
+<div class="mat-list">
+    @if (Model.Items.Count == 0)
+    {
+        <partial name="_Empty" model="@(new EmptyStateModel("globe", L["Languages.None"].Value, L["Languages.None.Text"].Value, true, "/Languages/New", L["Languages.Start"].Value))" />
+    }
+    else
+    {
+        <ml-table caption="@L["Languages.Title"]">
+            <thead><tr><th scope="col">@L["Common.Language"]</th><th scope="col">@L["Languages.Native"]</th><th scope="col" class="mat-num">@L["Languages.Goal"]</th><th scope="col"><span class="mat-sr-only">@L["Common.Actions"]</span></th></tr></thead>
+            <tbody>
+                @foreach (var l in Model.Items)
+                {
+                    var name = LearnLanguages.Get(l.Language).Name;
+                    <tr>
+                        <td data-label="@L["Common.Language"]"><div class="mat-table__name"><span class="ml-lang-code" aria-hidden="true">@l.Language</span><span><a href="/Account/Languages/Edit?id=@l.Id">@name</a>@if (l.IsCurrent) { <span class="mat-pill mat-pill--ok ml-pill-sm">@L["Languages.Current"]</span> }</span></div></td>
+                        <td data-label="@L["Languages.Native"]">@LearnLanguages.Get(l.NativeLanguage).Name</td>
+                        <td data-label="@L["Languages.Goal"]" class="mat-num">@L["Languages.Goal.Words", l.DailyGoal]</td>
+                        <td class="mat-table__cell-actions"><div class="mat-table__actions"><a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Account/Languages/Edit?id=@l.Id" aria-label="@L["Common.EditNamed", name]" data-tip="@L["Common.Edit"]">@Ui.Icon("edit")</a></div></td>
+                    </tr>
+                }
+            </tbody>
+        </ml-table>
+    }
+
+    <div class="mat-actions">
+        <a class="mat-btn mat-btn--primary" href="/Languages/New">@Ui.Icon("plus")<span>@L["Languages.Add"]</span></a>
+    </div>
+</div>

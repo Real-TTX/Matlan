@@ -1,0 +1,25 @@
+@page "/Learn"
+@model MatLan.Pages.LearnModel
+@{
+    Layout = "_LayoutLearn";
+    ViewData["Title"] = L["Learn.Title"].Value;
+}
+
+<div class="ml-learn" id="ml-learn" data-source="@Model.Source" data-deck="@Model.Deck" data-home="@Model.Home" data-learner="@Model.Learner.Id">
+    <header class="ml-learn__bar">
+        <a class="mat-btn mat-btn--ghost mat-btn--icon" href="@Model.Home" data-learn-close aria-label="@L["Learn.Close"]" data-tip="@L["Learn.Close"]" data-tip-place="below">@Ui.Icon("x")</a>
+        <div class="ml-learn__progress" role="progressbar" aria-label="@L["Learn.Progress"]" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="mat-meter mat-meter--lg"><span class="mat-meter__fill" data-learn-fill></span></span></div>
+        <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon" data-learn-sound aria-pressed="true" aria-label="@L["Learn.Sound"]" data-tip="@L["Learn.Sound"]" data-tip-place="below" hidden>@Ui.Icon("speaker")</button>
+    </header>
+    <main class="ml-learn__stage" id="main" data-learn-stage>
+        <h1 class="mat-sr-only">@L["Learn.Title"]: @Model.Name</h1>
+        <div class="ml-learn__wait"><span class="mat-spinner" aria-hidden="true"></span><p>@L["Learn.Loading"]</p></div>
+        <noscript><p>@L["Learn.NoScript"]</p></noscript>
+    </main>
+    <footer class="ml-learn__foot" data-learn-foot hidden></footer>
+    <p class="mat-sr-only" role="status" aria-live="polite" data-learn-say></p>
+</div>
+
+@section Scripts {
+    <script type="module" src="~/js/learn/trainer.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,21 @@
+key	pos	de	en	es	fr	it	de_ex	en_ex	es_ex	fr_ex	it_ex
+red	adj	rot	red	rojo	rouge	rosso	Die Tomate ist *rot*.	The tomato is *red*.	El tomate es *rojo*.	La tomate est *rouge*.	Il pomodoro è *rosso*.
+blue	adj	blau	blue	azul	bleu	blu	Heute ist das Meer *blau*.	The sea is *blue* today.	Hoy el mar está *azul*.	Aujourd'hui, la mer est *bleue*.	Oggi il mare è *blu*.
+green	adj	grün	green	verde	vert	verde	Im Frühling ist das Gras *grün*.	In spring the grass is *green*.	En primavera la hierba está *verde*.	Au printemps, l'herbe est *verte*.	In primavera l'erba è *verde*.
+yellow	adj	gelb	yellow	amarillo	jaune	giallo	Die Zitrone ist *gelb*.	The lemon is *yellow*.	El limón es *amarillo*.	Le citron est *jaune*.	Il limone è *giallo*.
+black	adj	schwarz	black	negro	noir	nero	Nachts ist der Himmel *schwarz*.	At night the sky is *black*.	De noche el cielo es *negro*.	La nuit, le ciel est *noir*.	Di notte il cielo è *nero*.
+white	adj	weiß	white	blanco	blanc	bianco	Der Schnee ist *weiß*.	The snow is *white*.	La nieve es *blanca*.	La neige est *blanche*.	La neve è *bianca*.
+colour	noun	die Farbe	colour	el color	la couleur	il colore	Welche *Farbe* hat dein Auto?	What *colour* is your car?	¿De qué *color* es tu coche?	De quelle *couleur* est ta voiture ?	Di che *colore* è la tua macchina?
+brown	adj	braun	brown	marrón	marron	marrone	Der Hund hat *braune* Augen.	The dog has *brown* eyes.	El perro tiene los ojos *marrones*.	Le chien a les yeux *marron*.	Il cane ha gli occhi *marroni*.
+grey	adj	grau	grey	gris	gris	grigio	Der Elefant ist groß und *grau*.	The elephant is big and *grey*.	El elefante es grande y *gris*.	L'éléphant est grand et *gris*.	L'elefante è grande e *grigio*.
+orange-colour	adj	orange	orange	naranja	orange	arancione	Die meisten Karotten sind *orange*.	Most carrots are *orange*.	La mayoría de las zanahorias son de color *naranja*.	La plupart des carottes sont *orange*.	La maggior parte delle carote è *arancione*.
+pink	adj	rosa	pink	rosa	rose	rosa	Das kleine Schwein ist *rosa*.	The little pig is *pink*.	El cerdito es *rosa*.	Le petit cochon est *rose*.	Il maialino è *rosa*.
+purple	adj	lila / violett	purple	morado	violet	viola	Die Aubergine ist *lila*, aber innen weiß.	The aubergine is *purple*, but white inside.	La berenjena es *morada*, pero blanca por dentro.	L'aubergine est *violette*, mais blanche à l'intérieur.	La melanzana è *viola*, ma bianca dentro.
+light-blue	adj	hellblau	light blue	azul claro	bleu clair	azzurro	Am Morgen ist der Himmel *hellblau*.	In the morning the sky is *light blue*.	Por la mañana el cielo está *azul claro*.	Le matin, le ciel est *bleu clair*.	La mattina il cielo è *azzurro*.
+dark-blue	adj	dunkelblau	dark blue	azul oscuro	bleu foncé	blu scuro	Der Kapitän trägt eine *dunkelblaue* Uniform.	The captain is wearing a *dark blue* uniform.	El capitán lleva un uniforme *azul oscuro*.	Le capitaine porte un uniforme *bleu foncé*.	Il capitano porta un'uniforme *blu scuro*.
+round	adj	rund	round	redondo	rond	rotondo	Der Ball ist *rund*.	The ball is *round*.	La pelota es *redonda*.	La balle est *ronde*.	La palla è *rotonda*.
+circle	noun	der Kreis	circle	el círculo	le cercle	il cerchio	Die Kinder sitzen im *Kreis*.	The children are sitting in a *circle*.	Los niños están sentados en *círculo*.	Les enfants sont assis en *cercle*.	I bambini sono seduti in *cerchio*.
+square-shape	noun	das Quadrat	square	el cuadrado	le carré	il quadrato	Ein *Quadrat* hat vier gleiche Seiten.	A *square* has four equal sides.	Un *cuadrado* tiene cuatro lados iguales.	Un *carré* a quatre côtés égaux.	Un *quadrato* ha quattro lati uguali.
+triangle	noun	das Dreieck	triangle	el triángulo	le triangle	il triangolo	Ein *Dreieck* hat drei Seiten.	A *triangle* has three sides.	Un *triángulo* tiene tres lados.	Un *triangle* a trois côtés.	Un *triangolo* ha tre lati.
+line-shape	noun	die Linie	line	la línea	la ligne	la linea	Zeichne eine gerade *Linie*.	Draw a straight *line*.	Dibuja una *línea* recta.	Trace une *ligne* droite.	Traccia una *linea* retta.
+rectangle	noun	das Rechteck	rectangle	el rectángulo	le rectangle	il rettangolo	Die Tür hat die Form eines *Rechtecks*.	The door has the shape of a *rectangle*.	La puerta tiene forma de *rectángulo*.	La porte a la forme d'un *rectangle*.	La porta ha la forma di un *rettangolo*.

@@ -1,0 +1,12 @@
+@*
+    The two choices of a page without an account, side by side: the language (EN / DE, a small form of its own) and the theme (system, light, dark; kept in the
+    browser by the toolkit, no account to save it in). On the pages of the link, the sign-in and the start page, at the foot.
+*@
+<div class="ml-prefs">
+    <partial name="_LanguageSwitch" />
+    <button type="button" class="mat-theme" data-theme-toggle aria-label="@L["Shell.Theme"]" title="@L["Shell.Theme"]">
+        <svg class="mat-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="#mat-i-monitor"></use></svg>
+        <svg class="mat-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="#mat-i-sun"></use></svg>
+        <svg class="mat-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="#mat-i-moon"></use></svg>
+    </button>
+</div>

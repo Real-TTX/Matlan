@@ -1,0 +1,58 @@
+@page "/Decks/{id:long}"
+@model MatLan.Pages.Decks.DeckModel
+@{
+    var d = Model.Deck;
+    ViewData["Title"] = d.Name;
+    ViewData["OwnHead"] = true;
+    ViewData["ActiveNav"] = d.BuiltIn ? "topics" : "decks";
+    ViewData["Crumbs"] = new List<(string, string?)> { (L[d.BuiltIn ? "Topics.Title" : "Decks.Title"].Value, d.BuiltIn ? "/Topics" : "/Decks"), (d.Name, null) };
+}
+
+<section class="mat-card ml-deck" aria-labelledby="ml-deck-title">
+    <span class="ml-deck__icon">@Ui.Icon(d.Icon)</span>
+    <div class="ml-deck__text">
+        <h1 id="ml-deck-title">@d.Name</h1>
+        @if (d.Description.Length > 0) { <p class="ml-muted" lang="@(d.BuiltIn ? Model.Language.Code : null)">@d.Description</p> }
+        <div class="ml-deck__state">
+            <span class="mat-meter"><span class="mat-meter__fill" data-value="@d.Percent"></span></span>
+            <span class="ml-muted">@L["Decks.StartedOf", d.Started, d.Words]@if (d.Due > 0) { <text> · @L["Decks.DueCount", d.Due]</text> }</span>
+        </div>
+    </div>
+    <div class="ml-deck__actions">
+        @if (d.Words > 0)
+        {
+            <a class="mat-btn mat-btn--primary mat-btn--lg" href="/Learn?deck=@d.Id">@Ui.Icon("play")<span>@L["Learn.Title"]</span></a>
+        }
+        else
+        {
+            <a class="mat-btn mat-btn--primary mat-btn--lg" href="/Decks/@d.Id/Add">@Ui.Icon("plus")<span>@L["Words.Add"]</span></a>
+        }
+        <form method="post" asp-page-handler="Active">
+            <button type="submit" class="mat-btn mat-btn--ghost" name="on" value="@(d.IsActive ? "false" : "true")" aria-pressed="@(d.IsActive ? "true" : "false")" data-tip="@L[d.IsActive ? "Decks.Active.Hint" : "Decks.Inactive.Hint"]">@Ui.Icon(d.IsActive ? "check-circle" : "circle")<span>@L["Decks.InDay"]</span></button>
+        </form>
+    </div>
+</section>
+
+<div class="mat-list ml-deck-words">
+    <partial name="_Toolbar" model="Model.Words.Toolbar" />
+    @if (Model.Words.Rows.Count == 0)
+    {
+        var none = Model.Words.Toolbar.Total == 0;
+        <partial name="_Empty" model="@(new EmptyStateModel("book", L[none ? "Words.None" : "Words.NoMatch"].Value, L[none ? "Words.None.Text" : "Lists.ChangeTools"].Value, none, $"/Decks/{d.Id}/Add", L["Words.Add"].Value, Model.Words.Toolbar.UrlReset()))" />
+    }
+    else
+    {
+        <div class="mat-card mat-card--flush"><partial name="_WordList" model="new WordListModel(Model.Words.Rows, Model.Language.Code, Model.Language.Voice)" /></div>
+    }
+    <partial name="_Pager" model="Model.Words.Pager" />
+    <div class="mat-actions">
+        @if (!d.BuiltIn)
+        {
+            <a class="mat-btn mat-btn--primary" href="/Decks/@d.Id/Add">@Ui.Icon("plus")<span>@L["Words.Add"]</span></a>
+            <a class="mat-btn mat-btn--secondary" href="/Decks/@d.Id/Word">@Ui.Icon("edit")<span>@L["Words.New"]</span></a>
+            <a class="mat-btn mat-btn--secondary" href="/Decks/@d.Id/Share">@Ui.Icon("share")<span>@L["Decks.Share"]</span></a>
+            <a class="mat-btn mat-btn--secondary" href="/Decks/Edit?id=@d.Id">@Ui.Icon("settings")<span>@L["Decks.Rename"]</span></a>
+        }
+        <a class="mat-btn mat-btn--ghost" href="/Decks/@d.Id?handler=Export" download>@Ui.Icon("download")<span>@L["Decks.Export"]</span></a>
+    </div>
+</div>

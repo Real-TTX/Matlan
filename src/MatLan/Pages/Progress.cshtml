@@ -1,0 +1,75 @@
+@page "/Progress"
+@model MatLan.Pages.ProgressModel
+@{
+    ViewData["Title"] = L["Progress.Title"].Value;
+    ViewData["PageSub"] = Model.Language.Name;
+    var p = Model.Data;
+}
+
+@if (p.DaysLearned == 0)
+{
+    <div class="mat-empty mat-empty--first">
+        <span class="mat-empty__icon">@Ui.Icon("activity")</span>
+        <div class="mat-empty__title">@L["Progress.None"]</div>
+        <p>@L["Progress.None.Text"]</p>
+        <a class="mat-btn mat-btn--primary" href="/Learn">@Ui.Icon("play")<span>@L["Learn.Title"]</span></a>
+    </div>
+}
+else
+{
+    <div class="mat-stats">
+        <div class="mat-stat mat-stat--accent"><span class="mat-stat__icon">@Ui.Icon("book")</span><span class="mat-stat__label">@L["Today.Learned"]</span><span class="mat-stat__value">@p.Words</span></div>
+        <div class="mat-stat"><span class="mat-stat__icon">@Ui.Icon("flame")</span><span class="mat-stat__label">@L["Progress.Streak"]</span><span class="mat-stat__value">@Model.Streak</span><span class="mat-stat__delta">@L["Progress.Best", p.BestStreak]</span></div>
+        <div class="mat-stat"><span class="mat-stat__icon">@Ui.Icon("check")</span><span class="mat-stat__label">@L["Progress.Right"]</span><span class="mat-stat__value">@(p.Reviews30 == 0 ? "–" : Ui.Percent(Model.Right))</span><span class="mat-stat__delta">@L["Progress.30Days"]</span></div>
+        <div class="mat-stat"><span class="mat-stat__icon">@Ui.Icon("clock")</span><span class="mat-stat__label">@L["Progress.Time"]</span><span class="mat-stat__value">@(p.Minutes30 < 100 ? L["Progress.Minutes", p.Minutes30] : L["Progress.Hours", (p.Minutes30 / 60.0).ToString("0.#")])</span><span class="mat-stat__delta">@L["Progress.30Days"]</span></div>
+    </div>
+
+    <section class="mat-card ml-section" aria-labelledby="progress-year">
+        <div class="mat-card__head"><h2 class="mat-card__title" id="progress-year">@L["Progress.Year"]</h2><span class="ml-muted">@L["Progress.DaysLearned", p.DaysLearned]</span></div>
+        <div class="mat-card__body ml-heat-wrap" tabindex="0" role="img" aria-label="@L["Progress.YearLabel", p.DaysLearned]">
+            <svg class="ml-heat" viewBox="0 0 @(53 * 13) @(7 * 13)" width="@(53 * 13)" height="@(7 * 13)" aria-hidden="true">
+                @for (var i = 0; Model.From.AddDays(i) <= Model.Today; i++)
+                {
+                    var day = Model.From.AddDays(i);
+                    var count = p.Days.GetValueOrDefault(day);
+                    <rect class="ml-heat__@Model.Heat(count)" x="@(i / 7 * 13)" y="@(i % 7 * 13)" width="11" height="11" rx="3"><title>@Dates.Short(day): @Ui.WordCount(count)</title></rect>
+                }
+            </svg>
+        </div>
+    </section>
+
+    <div class="mat-cols ml-section">
+        <div class="mat-col-12 mat-col-md-6">
+            <div class="mat-card"><div class="mat-card__body">
+                <figure class="mat-chart ml-ring" data-chart="ring">
+                    <figcaption class="mat-chart__title">@L["Progress.Strengths"]</figcaption>
+                    <table class="mat-table mat-chart__data">
+                        <thead><tr><th scope="col">@L["Words.Strength"]</th><th scope="col" class="mat-num">@L["Words.Title"]</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">@L["Strength.Strong"]</th><td class="mat-num" data-value="@p.Strong">@p.Strong</td></tr>
+                            <tr><th scope="row">@L["Strength.Growing"]</th><td class="mat-num" data-value="@p.Growing">@p.Growing</td></tr>
+                            <tr><th scope="row">@L["Strength.Fresh"]</th><td class="mat-num" data-value="@p.Fresh">@p.Fresh</td></tr>
+                        </tbody>
+                        <tfoot><tr><th scope="row">@L["Today.Learned"]</th><td class="mat-num">@p.Words</td></tr></tfoot>
+                    </table>
+                </figure>
+            </div></div>
+        </div>
+        <div class="mat-col-12 mat-col-md-6">
+            <div class="mat-card"><div class="mat-card__body">
+                <figure class="mat-chart" data-chart="bar">
+                    <figcaption class="mat-chart__title">@L["Progress.Forecast"]</figcaption>
+                    <table class="mat-table mat-chart__data">
+                        <thead><tr><th scope="col">@L["Progress.Day"]</th><th scope="col" class="mat-num">@L["Words.Title"]</th></tr></thead>
+                        <tbody>
+                            @foreach (var (day, count) in p.Forecast)
+                            {
+                                <tr><th scope="row">@(day == Model.Today ? L["Common.Date.Today"].Value : Dates.WeekdayName(day.DayOfWeek)[..2])</th><td class="mat-num" data-value="@count">@count</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </figure>
+            </div></div>
+        </div>
+    </div>
+}

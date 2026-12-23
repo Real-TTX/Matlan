@@ -1,0 +1,19 @@
+@page "/Words"
+@model MatLan.Pages.Words.IndexModel
+@{
+    ViewData["Title"] = L["Words.Title"].Value;
+}
+
+<div class="mat-list">
+    <partial name="_Toolbar" model="Model.Words.Toolbar" />
+    @if (Model.Words.Rows.Count == 0)
+    {
+        var none = Model.Words.Toolbar.Total == 0;
+        <partial name="_Empty" model="@(new EmptyStateModel("book", L[none ? "Words.None" : "Words.NoMatch"].Value, L[none ? "Decks.None.Text" : "Lists.ChangeTools"].Value, none, "/Decks/Edit", L["Decks.New"].Value, Model.Words.Toolbar.UrlReset()))" />
+    }
+    else
+    {
+        <div class="mat-card mat-card--flush"><partial name="_WordList" model="new WordListModel(Model.Words.Rows, Model.Language.Code, Model.Language.Voice, ShowDeck: true)" /></div>
+    }
+    <partial name="_Pager" model="Model.Words.Pager" />
+</div>

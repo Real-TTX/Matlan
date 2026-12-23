@@ -1,25 +1,57 @@
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+# syntax=docker/dockerfile:1
+
+# ---------------------------------------------------------------------------
+# Build stage
+# ---------------------------------------------------------------------------
+# The build runs on the builder's own platform: the published app is portable (no native host), so the arm64 image needs no emulation here.
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ARG Channel=local
+ARG BuildNumber=0
+ARG BuildDate=
 WORKDIR /src
 
-COPY Matlen/Matlen.csproj Matlen/
-RUN dotnet restore Matlen/Matlen.csproj
+# Restore first (better layer caching).
+COPY ["global.json", "Directory.Build.props", "./"]
+COPY ["src/MatLan/MatLan.csproj", "src/MatLan/"]
+RUN dotnet restore "src/MatLan/MatLan.csproj"
 
-COPY Matlen/. Matlen/
-WORKDIR /src/Matlen
-RUN dotnet publish Matlen.csproj -c Release -o /app/publish /p:UseAppHost=false
+COPY src src
+# Fall back to today's date when BuildDate is not supplied, so the version never ends in "-".
+RUN BUILD_DATE="${BuildDate:-$(date -u +%Y%m%d)}" && \
+    dotnet publish "src/MatLan/MatLan.csproj" \
+    -c Release -o /app/publish --no-restore \
+    -p:UseAppHost=false \
+    -p:Channel=$Channel -p:BuildNumber=$BuildNumber -p:BuildDate=$BUILD_DATE
 
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+# ---------------------------------------------------------------------------
+# Runtime stage (ASP.NET Core base image)
+# ---------------------------------------------------------------------------
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+
+LABEL org.opencontainers.image.title="MatLan" \
+      org.opencontainers.image.description="Sprachen lernen im Browser – Wortschatz mit Wiederholung zur richtigen Zeit, eigene Listen, Gespräche mit KI; selbst gehostet" \
+      org.opencontainers.image.source="https://github.com/Real-TTX/Matlan"
+
 WORKDIR /app
 
-ENV ASPNETCORE_URLS=http://+:8080
-ENV Storage__DataPath=/app/data
-ENV Storage__TemplatePath=/app/template
+ENV ASPNETCORE_URLS=http://+:8070 \
+    HTTP_PORTS="" \
+    ASPNETCORE_ENVIRONMENT=Production \
+    DOTNET_gcServer=0 \
+    TZ=Europe/Berlin
+
+EXPOSE 8070
 
 COPY --from=build /app/publish .
 
-RUN mkdir -p /app/data /app/template
+# One volume for what the app keeps in files: the keys that protect the sessions, the encrypted keys and sign-ins of the AI, the bindings of the platform.
+# The database is the other container.
+RUN mkdir -p /data/keys && chown -R $APP_UID:$APP_UID /data
+VOLUME /data
+USER $APP_UID
 
-VOLUME ["/app/data", "/app/template"]
-EXPOSE 8080
+# The app checks itself on /api/health (200 for ok and degraded, 503 for down), so the image needs no curl.
+HEALTHCHECK --interval=30s --timeout=8s --start-period=30s --retries=3 \
+    CMD ["dotnet", "MatLan.dll", "--healthcheck"]
 
-ENTRYPOINT ["dotnet", "Matlen.dll"]
+ENTRYPOINT ["dotnet", "MatLan.dll"]

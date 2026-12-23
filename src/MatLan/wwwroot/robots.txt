@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /api/
+Disallow: /live/
+Disallow: /d/
+Disallow: /Admin/
+Disallow: /Account/
+Disallow: /Today
+Disallow: /Learn
+Allow: /Account/Login
+Allow: /Account/Register

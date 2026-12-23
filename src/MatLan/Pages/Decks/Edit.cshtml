@@ -1,0 +1,18 @@
+@page "/Decks/Edit"
+@model MatLan.Pages.Decks.EditModel
+@{
+    ViewData["Title"] = Model.IsNew ? L["Decks.New"].Value : Model.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Decks.Title"].Value, "/Decks"), (Model.IsNew ? L["Common.New"].Value : Model.Name, null) };
+    ViewData["Width"] = "narrow";
+}
+
+<form class="mat-form" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__body mat-form">
+            <ml-field name="Name" label="@L["Common.Name"]" required value="@Model.Name" maxlength="120" placeholder="@L["Decks.Name.Example"]" autofocus="@Model.IsNew" msg-required="@L["Decks.Name.Required"]" />
+            <ml-field name="Description" kind="textarea" rows="2" label="@L["Decks.Description"]" optional value="@Model.Description" maxlength="500" />
+        </div>
+    </div>
+    <ml-buttons save="@L[Model.IsNew ? "Decks.Continue" : "Common.Save"]" save-icon="@(Model.IsNew ? "arrow-right" : "save")" back="@(Model.IsNew ? "/Decks" : $"/Decks/{Model.Id}")" delete-handler="@(Model.IsNew ? null : "Delete")" delete-confirm="@L["Decks.DeleteConfirm", Model.Name]" />
+</form>

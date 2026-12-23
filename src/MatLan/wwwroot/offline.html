@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-app="matlan" data-look="airy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#e3eee6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121a14" media="(prefers-color-scheme: dark)" />
+  <meta name="robots" content="noindex" />
+  <title>MatLan · Offline</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/matui/matui.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <!-- Shown by the service worker when a page cannot be loaded (sw.js keeps this page, offline.js, matui.css, app.css and the logos).
+       Every text is here in English and German; offline.js shows the language the app had, tries again when the network is back, and by the button.
+       No inline script or style (CSP): the toolkit's classes only (mat-brandmark switches the logo for dark mode). -->
+  <main class="mat-auth" id="ml-offline-page">
+    <div class="mat-auth__card">
+      <div class="mat-auth__brand">
+        <img class="mat-brandmark mat-brandmark--light" src="/img/logo/matlan-logo.svg" alt="MatLan" width="126" height="40" />
+        <img class="mat-brandmark mat-brandmark--dark" src="/img/logo/matlan-logo-dark.svg" alt="MatLan" width="126" height="40" />
+        <h1>Offline</h1>
+        <p class="mat-muted" lang="en">No connection. You can still learn: your words are on this device.</p>
+        <p class="mat-muted" lang="de" hidden>Keine Verbindung. Lernen kannst du trotzdem: Deine Wörter sind auf diesem Gerät.</p>
+      </div>
+      <div class="mat-auth__brand">
+        <a class="mat-btn mat-btn--primary" href="/Learn"><span lang="en">Learn</span><span lang="de" hidden>Lernen</span></a>
+        <button type="button" class="mat-btn mat-btn--secondary" id="ml-retry"><span lang="en">Try again</span><span lang="de" hidden>Erneut versuchen</span></button>
+        <p class="mat-muted" role="status"><span id="ml-retry-status" hidden><span lang="en">Still no connection.</span><span lang="de" hidden>Noch keine Verbindung.</span></span></p>
+      </div>
+    </div>
+  </main>
+  <script src="/js/offline.js"></script>
+</body>
+</html>

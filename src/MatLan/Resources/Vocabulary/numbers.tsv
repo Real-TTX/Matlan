@@ -1,0 +1,25 @@
+key	pos	de	en	es	fr	it	de_ex	en_ex	es_ex	fr_ex	it_ex
+one	num	eins	one	uno	un	uno	*Eins* plus zwei ist drei.	*One* plus two is three.	*Uno* más dos son tres.	*Un* plus deux égale trois.	*Uno* più due fa tre.
+two	num	zwei	two	dos	deux	due	Ich habe *zwei* Hände und zehn Finger.	I have *two* hands and ten fingers.	Tengo *dos* manos y diez dedos.	J'ai *deux* mains et dix doigts.	Ho *due* mani e dieci dita.
+three	num	drei	three	tres	trois	tre	Wir essen *drei* Mahlzeiten am Tag.	We eat *three* meals a day.	Hacemos *tres* comidas al día.	Nous prenons *trois* repas par jour.	Facciamo *tre* pasti al giorno.
+four	num	vier	four	cuatro	quatre	quattro	Das Jahr hat *vier* Jahreszeiten.	The year has *four* seasons.	El año tiene *cuatro* estaciones.	L'année a *quatre* saisons.	L'anno ha *quattro* stagioni.
+five	num	fünf	five	cinco	cinq	cinque	Eine Hand hat *fünf* Finger.	A hand has *five* fingers.	Una mano tiene *cinco* dedos.	Une main a *cinq* doigts.	Una mano ha *cinque* dita.
+six	num	sechs	six	seis	six	sei	Ein Würfel hat *sechs* Seiten.	A dice has *six* sides.	Un dado tiene *seis* caras.	Un dé a *six* faces.	Un dado ha *sei* facce.
+seven	num	sieben	seven	siete	sept	sette	Eine Woche hat *sieben* Tage.	A week has *seven* days.	Una semana tiene *siete* días.	Une semaine a *sept* jours.	Una settimana ha *sette* giorni.
+eight	num	acht	eight	ocho	huit	otto	Eine Spinne hat *acht* Beine.	A spider has *eight* legs.	Una araña tiene *ocho* patas.	Une araignée a *huit* pattes.	Un ragno ha *otto* zampe.
+nine	num	neun	nine	nueve	neuf	nove	*Neun* plus eins ist zehn.	*Nine* plus one is ten.	*Nueve* más uno son diez.	*Neuf* plus un égale dix.	*Nove* più uno fa dieci.
+ten	num	zehn	ten	diez	dix	dieci	Fünf plus fünf ist *zehn*.	Five plus five is *ten*.	Cinco más cinco son *diez*.	Cinq plus cinq égale *dix*.	Cinque più cinque fa *dieci*.
+zero	num	null	zero	cero	zéro	zero	Draußen sind es *null* Grad.	It's *zero* degrees outside.	Fuera estamos a *cero* grados.	Il fait *zéro* degré dehors.	Fuori ci sono *zero* gradi.
+eleven	num	elf	eleven	once	onze	undici	Eine Fußballmannschaft hat *elf* Spieler.	A football team has *eleven* players.	Un equipo de fútbol tiene *once* jugadores.	Une équipe de football a *onze* joueurs.	Una squadra di calcio ha *undici* giocatori.
+twelve	num	zwölf	twelve	doce	douze	dodici	Ein Jahr hat *zwölf* Monate.	A year has *twelve* months.	Un año tiene *doce* meses.	Une année a *douze* mois.	Un anno ha *dodici* mesi.
+fifteen	num	fünfzehn	fifteen	quince	quinze	quindici	Eine Viertelstunde sind *fünfzehn* Minuten.	A quarter of an hour is *fifteen* minutes.	Un cuarto de hora son *quince* minutos.	Un quart d'heure, c'est *quinze* minutes.	Un quarto d'ora sono *quindici* minuti.
+twenty	num	zwanzig	twenty	veinte	vingt	venti	Zehn plus zehn ist *zwanzig*.	Ten plus ten is *twenty*.	Diez más diez son *veinte*.	Dix plus dix égale *vingt*.	Dieci più dieci fa *venti*.
+thirty	num	dreißig	thirty	treinta	trente	trenta	Der April hat *dreißig* Tage.	April has *thirty* days.	Abril tiene *treinta* días.	Le mois d'avril a *trente* jours.	Aprile ha *trenta* giorni.
+forty	num	vierzig	forty	cuarenta	quarante	quaranta	Ich arbeite *vierzig* Stunden pro Woche.	I work *forty* hours a week.	Trabajo *cuarenta* horas a la semana.	Je travaille *quarante* heures par semaine.	Lavoro *quaranta* ore alla settimana.
+fifty	num	fünfzig	fifty	cincuenta	cinquante	cinquanta	Die Hälfte von hundert ist *fünfzig*.	Half of a hundred is *fifty*.	La mitad de cien es *cincuenta*.	La moitié de cent, c'est *cinquante*.	La metà di cento è *cinquanta*.
+sixty	num	sechzig	sixty	sesenta	soixante	sessanta	Eine Minute hat *sechzig* Sekunden.	A minute has *sixty* seconds.	Un minuto tiene *sesenta* segundos.	Une minute a *soixante* secondes.	Un minuto ha *sessanta* secondi.
+seventy	num	siebzig	seventy	setenta	soixante-dix	settanta	Meine Großmutter wird heute *siebzig* Jahre alt.	My grandmother turns *seventy* today.	Mi abuela cumple hoy *setenta* años.	Ma grand-mère fête aujourd'hui ses *soixante-dix* ans.	Mia nonna compie oggi *settanta* anni.
+eighty	num	achtzig	eighty	ochenta	quatre-vingts	ottanta	Vierzig plus vierzig ist *achtzig*.	Forty plus forty is *eighty*.	Cuarenta más cuarenta son *ochenta*.	Quarante plus quarante égale *quatre-vingts*.	Quaranta più quaranta fa *ottanta*.
+ninety	num	neunzig	ninety	noventa	quatre-vingt-dix	novanta	Ein Fußballspiel dauert *neunzig* Minuten.	A football match lasts *ninety* minutes.	Un partido de fútbol dura *noventa* minutos.	Un match de football dure *quatre-vingt-dix* minutes.	Una partita di calcio dura *novanta* minuti.
+hundred	num	hundert	a hundred / one hundred	cien	cent	cento	Ein Euro hat *hundert* Cent.	There are *a hundred* cents in a euro.	Un euro tiene *cien* céntimos.	Un euro vaut *cent* centimes.	Un euro vale *cento* centesimi.
+thousand	num	tausend	a thousand / one thousand	mil	mille	mille	Ein Kilometer hat *tausend* Meter.	There are *a thousand* metres in a kilometre.	Un kilómetro tiene *mil* metros.	Un kilomètre fait *mille* mètres.	In un chilometro ci sono *mille* metri.

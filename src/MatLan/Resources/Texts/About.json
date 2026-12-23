@@ -1,0 +1,12 @@
+{
+  "About.Title": { "en": "About MatLan", "de": "Über MatLan" },
+  "About.Tagline": { "en": "Learn languages, a little every day.", "de": "Sprachen lernen, jeden Tag ein bisschen." },
+  "About.Version": { "en": "Version", "de": "Version" },
+  "About.Channel": { "en": "Build", "de": "Build" },
+  "About.Channel.Release": { "en": "Release", "de": "Release" },
+  "About.Channel.Nightly": { "en": "Development (nightly)", "de": "Entwicklung (nightly)" },
+  "About.Channel.Local": { "en": "Local build", "de": "Lokaler Build" },
+  "About.Features": { "en": "What MatLan does", "de": "Was MatLan kann" },
+  "About.Family": { "en": "Part of the Mat family of apps. Sign-in through MatIdentity and the AI through MatAi when Mattiverse connects them – MatLan works without them, too.", "de": "Teil der Mat-App-Familie. Anmeldung über MatIdentity und die KI über MatAi, wenn Mattiverse sie verbindet – MatLan funktioniert auch ohne sie." },
+  "About.Author": { "en": "Made by Matthias Schmoldt.", "de": "Entwickelt von Matthias Schmoldt." }
+}

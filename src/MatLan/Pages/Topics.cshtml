@@ -1,0 +1,34 @@
+@page "/Topics"
+@model MatLan.Pages.TopicsModel
+@{
+    ViewData["Title"] = L["Topics.Title"].Value;
+    ViewData["PageSub"] = Model.Levels.Count > 0 ? L["Topics.Sub"].Value : null;
+}
+
+@if (Model.Levels.Count == 0)
+{
+    <partial name="_Empty" model="@(new EmptyStateModel("map", L["Topics.None", Model.Language.Name].Value, L["Topics.None.Text"].Value, true, "/Decks/Edit", L["Decks.New"].Value))" />
+}
+
+@foreach (var level in Model.Levels)
+{
+    <section class="ml-level" aria-labelledby="level-@level.Key">
+        <div class="ml-level__head">
+            <span class="mat-badge mat-badge--soft">@level.Key</span>
+            <h2 id="level-@level.Key">@L["Topics.Level." + level.Key]</h2>
+            <span class="ml-muted">@L["Topics.Finished", level.Count(d => d.Finished), level.Count()]</span>
+        </div>
+        <div class="ml-topics">
+            @foreach (var d in level)
+            {
+                <a class="ml-topic @(d.Finished ? "is-done" : d.Started > 0 ? "is-started" : "")" href="/Decks/@d.Id">
+                    <span class="ml-topic__icon">@Ui.Icon(d.Finished ? "check" : d.Icon)</span>
+                    <strong class="ml-topic__name">@d.Name</strong>
+                    <small class="ml-topic__own" lang="@Model.Language.Code">@d.Description</small>
+                    <span class="mat-meter mat-meter--sm"><span class="mat-meter__fill" data-value="@d.Percent"></span></span>
+                    <small class="ml-topic__count">@L["Decks.StartedOf", d.Started, d.Words]</small>
+                </a>
+            }
+        </div>
+    </section>
+}

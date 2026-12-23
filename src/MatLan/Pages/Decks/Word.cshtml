@@ -1,0 +1,36 @@
+@page "/Decks/{deck:long}/Word"
+@model MatLan.Pages.Decks.WordModel
+@{
+    ViewData["Title"] = Model.IsNew ? L["Words.New"].Value : Model.Term;
+    ViewData["ActiveNav"] = "decks";
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Decks.Title"].Value, "/Decks"), (Model.DeckName, $"/Decks/{Model.Deck}"), (Model.IsNew ? L["Words.New"].Value : Model.Term, null) };
+    ViewData["Width"] = "narrow";
+}
+
+<form class="mat-form" method="post" novalidate data-word-form>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__body mat-form">
+            <ml-field name="Term" label="@Model.Language.Name" required value="@Model.Term" maxlength="200" autofocus="@Model.IsNew" autocomplete="off" msg-required="@L["Words.Term.Required"]" />
+            <ml-field name="Meaning" label="@Model.Native.Name" required value="@Model.Meaning" maxlength="300" autocomplete="off" msg-required="@L["Words.Meaning.Required"]" />
+            @if (Model.Ai)
+            {
+                <div class="ml-fill">
+                    <button type="button" class="mat-btn mat-btn--secondary" data-word-fill>@Ui.Icon("sparkles")<span>@L["Words.Fill"]</span></button>
+                    <span class="ml-muted" data-word-fill-state role="status">@L["Words.Fill.Hint"]</span>
+                </div>
+            }
+            <ml-field name="Example" label="@L["Words.Example"]" optional value="@Model.Example" maxlength="400" autocomplete="off" />
+            <ml-field name="ExampleMeaning" label="@L["Words.ExampleMeaning"]" optional value="@Model.ExampleMeaning" maxlength="400" autocomplete="off" />
+            <ml-field name="Note" kind="textarea" rows="2" label="@L["Words.Note"]" optional value="@Model.Note" maxlength="1000" placeholder="@L["Words.Note.Example"]" />
+            <input type="hidden" name="Pos" value="@Model.Pos" />
+        </div>
+    </div>
+    <ml-buttons save="@L["Common.Save"]" back="@(Model.IsNew ? $"/Decks/{Model.Deck}" : $"/Words/{Model.Id}")" delete-handler="@(Model.IsNew ? null : "Delete")" delete-confirm="@L["Words.DeleteConfirm", Model.Term]">
+        <button type="submit" class="mat-btn mat-btn--secondary" name="next" value="1">@Ui.Icon("plus")<span>@L["Words.SaveNext"]</span></button>
+    </ml-buttons>
+</form>
+
+@section Scripts {
+    <script type="module" src="~/js/learn/word.js" asp-append-version="true"></script>
+}

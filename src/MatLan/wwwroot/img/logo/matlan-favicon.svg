@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- MatLan for 16 and 32 px: the two speech bubbles without their lines. -->
+  <defs><linearGradient id="t" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#7AB679"/><stop offset="1" stop-color="#297B42"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#t)"/>
+  <path d="M15 11H37Q43 11 43 17V28Q43 34 37 34H23L15 41V34Q9 33 9 28V17Q9 11 15 11Z" fill="#FFFFFF" fill-opacity="0.5"/>
+  <path d="M29 24H49Q55 24 55 30V42Q55 48 49 48V56L40 48H29Q23 48 23 42V30Q23 24 29 24Z" fill="#FFFFFF"/>
+</svg>

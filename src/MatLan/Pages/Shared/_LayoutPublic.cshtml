@@ -1,0 +1,61 @@
+@inject Assets Toolkit
+@{
+    // The page of the link of a list (/d/<token>): no menu, nothing that names an account; the MatLan mark, the language and the theme at the foot.
+    // Pages add tags to <head> with the section "Head" (the link preview) and their scripts with "Scripts".
+    var title = ViewData["Title"] as string ?? Ui.AppName;
+}
+<!DOCTYPE html>
+<html @ClientTexts.RootAttributes() data-app="@Ui.AppId" data-look="airy">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e3eee6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121a14" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>@title · @Ui.AppName</title>
+    @await RenderSectionAsync("Head", required: false)
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon-32.png" />
+    <link rel="manifest" href="~/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="@Ui.AppName" />
+    <script src="~/matui/matui.boot.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/matui/matui.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body class="ml-public-body">
+    <a class="mat-skip" href="#main">@L["Shell.SkipToContent"]</a>
+    @Html.Raw(Toolkit.Sprite)
+    <button type="button" class="ml-offline ml-offline--corner" id="ml-offline" hidden>@Ui.Icon("cloud")<span data-offline-text></span></button>
+    <main class="ml-public" id="main">
+        @RenderBody()
+    </main>
+    <footer class="mat-footer mat-footer--plain ml-auth-foot ml-public-foot">
+        <a class="ml-public-brand" href="/">@Ui.Logo("sm")<span>@Ui.AppName</span></a>
+        <partial name="_Prefs" />
+        <p class="mat-footer__text">@L["Landing.Tagline"] · @AppInfo.Version</p>
+    </footer>
+
+    @if (TempData["Flash"] is string flash)
+    {
+        <div data-toast="@flash" data-tone="success" hidden></div>
+    }
+
+    @if (TempData["FlashError"] is string flashError)
+    {
+        <div data-toast="@flashError" data-tone="danger" hidden></div>
+    }
+
+    @ClientTexts.Script()
+    <script src="~/matui/matui.js" asp-append-version="true"></script>
+    <script src="~/js/offline.js" asp-append-version="true"></script>
+    <script src="~/js/pwa.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/learn/page.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
