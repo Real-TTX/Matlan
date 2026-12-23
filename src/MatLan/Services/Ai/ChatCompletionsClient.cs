@@ -88,7 +88,8 @@ public static class ChatCompletionsClient
                 if (!resp.IsSuccessStatusCode)
                 {
                     var status = (int)resp.StatusCode;
-                    if ((status == 429 || status >= 500) && transient < 3)
+                    // MatAi says 503 for a virtual model nobody set up: that does not pass by waiting
+                    if ((status == 429 || status >= 500) && transient < 3 && !raw.Contains("has no provider", StringComparison.Ordinal))
                     {
                         warn?.Invoke($"AI call answered {status}, trying again");
                         await Task.Delay(TimeSpan.FromSeconds(1 << transient++), ct);

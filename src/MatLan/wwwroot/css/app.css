@@ -167,6 +167,7 @@ mark { padding: 0 .15em; border-radius: var(--mat-radius-xs); background: var(--
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: var(--mat-space-4); border: 1px solid var(--mat-border); border-radius: var(--mat-radius-lg);
   background: var(--mat-surface); color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color var(--mat-dur) var(--mat-ease), background var(--mat-dur) var(--mat-ease);
 }
+.ml-topic strong, .ml-scene strong { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .ml-topic:hover, .ml-scene:hover { border-color: var(--mat-accent); text-decoration: none; }
 .ml-scene:focus-visible, .ml-topic:focus-visible { outline: 0; box-shadow: var(--mat-focus-ring); }
 .ml-topic__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--mat-space-3); border-radius: var(--mat-radius); background: var(--mat-accent-soft); color: var(--mat-accent-text); }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // A fake OpenAI-compatible AI for trying out MatLan and for tests/e2e/flow.mjs: never a real key, never a real provider.
 //   node tests/e2e/fake-ai.mjs [port]     (default 7097)     then start MatLan with MATAI_URL=http://localhost:7097/v1 MATAI_KEY=x
+// As strict as the real ones: JSON mode without the word "json" in a message of the user is refused (ChatGPT), the model "vision" has no provider (MatAi without one).
 // Words in the request: "fail" answers HTTP 500, "slowly" waits 3 s, "garbage" answers text without JSON.
 import http from 'node:http';
 
@@ -37,6 +38,11 @@ http.createServer(async (req, res) => {
   const payload = JSON.parse(body || '{}');
   const messages = payload.messages || [];
   const asked = textOf(messages.findLast(m => m.role === 'user')?.content);
+  if (payload.model === 'vision') { send(503, { error: { message: "The model 'vision' has no provider yet." } }); return; }
+  if (payload.response_format?.type === 'json_object' && !messages.some(m => m.role === 'user' && /json/i.test(textOf(m.content)))) {
+    send(502, { error: { message: "Response input messages must contain the word 'json' in some form to use 'text.format' of type 'json_object'." } });
+    return;
+  }
   if (/\bslowly\b/.test(asked)) { await new Promise(r => setTimeout(r, 3000)); }
   if (/\bfail\b/.test(asked)) { send(500, { error: { message: 'The fake AI failed on purpose.' } }); return; }
   const content = /\bgarbage\b/.test(asked) ? 'Sure, here are some words.' : JSON.stringify(answer(messages));

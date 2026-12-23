@@ -95,7 +95,7 @@ public static class AiService
 
         run.ProfileName = transport.Name;
         run.Model = transport.Model;
-        var messages = call.Messages.ToList();
+        var messages = AskForJson(call.Messages);
         var fields = call.RequiredField.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         // the log of a person's run keeps only sizes: the administrators see what it cost, never what somebody wrote
         var personal = call.Action != AiAction.Test;
@@ -110,6 +110,7 @@ public static class AiService
                 run.PromptTokens += estimated ? TokenEstimate.Of(messages) : response.PromptTokens;
                 run.CompletionTokens += estimated ? TokenEstimate.Of(response.Text) : response.CompletionTokens;
                 run.TokensEstimated |= estimated;
+                run.Model = response.Model ?? run.Model;
                 if (!response.Ok)
                 {
                     return await End(AiRunStatus.Error, response.Error ?? Text.T("Ai.NoAnswer"), Codes.Failed);
@@ -192,6 +193,22 @@ public static class AiService
         return null;
     }
 
+    /// <summary>
+    /// The messages with the wish for JSON in the last thing the person says: ChatGPT refuses JSON mode when only the instruction asks for it. The messages given stay as they are
+    /// (a conversation is stored without this line).
+    /// </summary>
+    public static List<AiMessage> AskForJson(IReadOnlyList<AiMessage> messages)
+    {
+        var list = messages.ToList();
+        var last = list.FindLastIndex(m => m.Role == "user");
+        if (last >= 0)
+        {
+            list[last] = new AiMessage { Role = "user", Content = list[last].Content + "\n\n(Answer with one JSON object, as described.)", Attachments = list[last].Attachments };
+        }
+
+        return list;
+    }
+
     /// <summary>For the log of a person's run: how long a text was, never the text.</summary>
     private static string Size(string? text) => $"({(text ?? string.Empty).Length.ToString("N0", CultureInfo.InvariantCulture)} characters, not kept)";
 
@@ -202,7 +219,7 @@ public static class AiService
 
     /// <summary>
     /// The transport of a call: the profile with this id (the one being tested, active or not), else the active profile when it is complete (a key, a ChatGPT sign-in),
-    /// else the relay MatAi (the capability <c>ai.openai</c>: <c>MATAI_URL</c>, <c>MATAI_KEY</c>, <c>MATAI_MODEL</c>, the virtual model <c>vision</c> for a picture). Null when there is none.
+    /// else the relay MatAi (the capability <c>ai.openai</c>: <c>MATAI_URL</c>, <c>MATAI_KEY</c>, <c>MATAI_MODEL</c>, the virtual model <c>vision</c> for a picture, the usual one when that has no provider). Null when there is none.
     /// An own connection always wins: the app works fully without the relay.
     /// </summary>
     public static async Task<Transport?> TransportAsync(AppDbContext db, IServiceProvider services, AiSettings settings, long? profileId, CancellationToken ct, AiAction action = AiAction.Test)
@@ -251,10 +268,15 @@ public static class AiService
             return null;
         }
 
-        var model = action == AiAction.FromImage ? "vision" : binding["model"] ?? "default";
+        var usual = binding["model"] ?? "default";
         var http = services.GetRequiredService<IHttpClientFactory>();
-        return new Transport("MatAi", model, (r, c) =>
-            ChatCompletionsClient.CompleteAsync(http.CreateClient("ai"), url.TrimEnd('/'), key, model, r, settings.MaxTokens, m => logger.LogWarning("{Message}", m.Replace(key, "***")), c, settings.TimeoutSeconds));
+        Task<AiResponse> Ask(string model, AiRequest r, CancellationToken c)
+            => ChatCompletionsClient.CompleteAsync(http.CreateClient("ai"), url.TrimEnd('/'), key, model, r, settings.MaxTokens, m => logger.LogWarning("{Message}", m.Replace(key, "***")), c, settings.TimeoutSeconds);
+
+        // a picture goes to the model for pictures; a MatAi without one often has a usual model that can see as well (an answer without the picture is refused by the caller)
+        return action == AiAction.FromImage
+            ? new Transport("MatAi", "vision", async (r, c) => await Ask("vision", r, c) is { Ok: true } seen ? seen : await Ask(usual, r, c))
+            : new Transport("MatAi", usual, (r, c) => Ask(usual, r, c));
     }
 
     /// <summary>Whether the AI can be offered at all: switched on and a complete active profile, or the relay.</summary>
