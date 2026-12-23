@@ -56,7 +56,7 @@ src/MatLan
   Resources/Texts/           the text catalog (en + de); keys starting with Js. go to the scripts
   Resources/Vocabulary/      topics.json and one TSV per topic
   wwwroot/js/learn/          core.js (rules without DOM: comparing answers, choosing exercises, building the round), trainer.js, outbox.js (answers and words kept for offline), net.js,
-                             speech.js, page.js, today.js, word.js, add.js, talk.js
+                             speech.js, vine.js (the twig and the wreath), page.js, today.js, word.js, add.js, talk.js
   wwwroot/sw.js              service worker: versioned statics cache-first, learning pages kept for offline; never /live, /api or /d
 tests/MatLan.Tests, tests/js, tests/e2e
 ```
@@ -66,6 +66,11 @@ tests/MatLan.Tests, tests/js, tests/e2e
 **Learning**: the server decides *what* is due (`StudyService`), the browser decides *how* it is asked (`core.js`) and reports mistakes, near misses and the time; the grade is made on
 the server (`GradeOf`). An answer carries a token of its own, so a repeated upload counts once; its time comes from the device, limited to the last 30 days and never in the future.
 "Today" is the day in the person's time zone. The goal of a day is what there really is to do, never more than the chosen goal.
+
+**Look of the trainer** (`learn.css`, the field and its leaves in `app.css`): the word stands in white on the green *field* (`.ml-field`), the answers beside it on a quiet ground – below it
+on a phone, within reach of the thumb. Every step is a leaf on the twig (wrong = an outline, new = a bud); at the end they make a wreath, and the start page fills the same wreath with the goal
+of the day. The verdict must not move the answers. The field stays one colour (the accent, darkened): new exercises use `show(kind, question, answers)` and the tokens `--ml-field`, `--ml-on-field`,
+`--ml-veil`, `--ml-answer`.
 
 **Database (PostgreSQL)**: tables PascalCase and singular, key always `Id` BIGINT, every record has `CreateDate/CreateUserId/UpdateDate/UpdateUserId` (filled by
 `AppDbContext.SaveChanges`), `UpdateState` for soft delete, a `Token` (uuid) for a security key (`Deck.Token` = the link, `UserSession.Token`).

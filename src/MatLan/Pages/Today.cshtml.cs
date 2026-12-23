@@ -14,9 +14,6 @@ public sealed class TodayModel(AppDbContext db) : LearnerPageModel(db)
 
     public bool Ai { get; private set; }
 
-    /// <summary>The share of the goal in percent, at most 100.</summary>
-    public int Percent => Math.Min(100, Day.Goal == 0 ? 100 : Day.Done * 100 / Day.Goal);
-
     public string Headline => Day switch
     {
         { Reached: true } => Text.T("Today.Reached"),

@@ -8,18 +8,14 @@
 }
 
 <div class="ml-today">
-    <section class="mat-card ml-goal" aria-labelledby="ml-goal-title">
-        <div class="ml-ring" role="img" aria-label="@L["Today.RingLabel", d.Done, d.Goal]">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                <circle class="ml-ring__track" cx="60" cy="60" r="52" />
-                @if (Model.Percent > 0) { <circle class="ml-ring__fill" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="@Model.Percent 100" transform="rotate(-90 60 60)" /> }
-            </svg>
-            <span class="ml-ring__text" aria-hidden="true">@if (d.Reached) { @Ui.Icon("check") } else { <strong>@d.Done</strong> }<small>@L["Today.OfGoal", d.Goal]</small></span>
+    <section class="mat-card ml-goal ml-field" aria-labelledby="ml-goal-title">
+        <div class="ml-prize" data-wreath="@d.Done/@d.Goal" role="img" aria-label="@L["Today.RingLabel", d.Done, d.Goal]">
+            <span class="ml-prize__text" aria-hidden="true"><strong>@d.Done</strong><small>@L["Today.OfGoal", d.Goal]</small></span>
         </div>
         <div class="ml-goal__text">
             <p class="ml-goal__lang"><span class="ml-lang-code" aria-hidden="true">@Model.Learner.Language</span>@Model.Language.Name</p>
             <h1 id="ml-goal-title">@Model.Headline</h1>
-            <p class="ml-muted">@Model.Detail</p>
+            <p>@Model.Detail</p>
             <div class="mat-btn-row mat-btn-row--plain">
                 @if (d.HasWords)
                 {

@@ -65,7 +65,7 @@ async function learn(page, { address = '/Learn', wrongEvery = 6, strength = null
   await page.waitForSelector('.ml-ex');
   const seen = {};
   let asked = 0;
-  for (let i = 0; i < 80 && !(await page.locator('.ml-done').count()); i++) {
+  for (let i = 0; i < 80 && !(await page.locator('.ml-ex--done').count()); i++) {
     const now = await page.evaluate(() => {
       const has = s => Boolean(document.querySelector(s));
       return { kind: has('.ml-ex--intro') ? 'intro' : has('.ml-ex--card') ? 'card' : has('.ml-options') ? (has('.ml-listen') ? 'listen' : has('.ml-gap') ? 'cloze' : 'choose') : has('.ml-bank') ? 'order' : has('.ml-gap') ? 'gap' : 'type',
@@ -83,6 +83,7 @@ async function learn(page, { address = '/Learn', wrongEvery = 6, strength = null
       const options = await page.locator('.ml-option span').allTextContents();
       const right = options.findIndex(o => o === word?.term || o === word?.meaning);
       ok(options.length === 4 && right >= 0, `four answers, one of them right (${now.kind})`);
+      ok(await page.evaluate(() => document.querySelector('.ml-options').getBoundingClientRect().bottom <= document.querySelector('.ml-learn__foot').getBoundingClientRect().top + 1), `every answer is in view (${now.kind})`);
       await page.keyboard.press(String(1 + (wrong ? (right + 1) % options.length : Math.max(0, right))));
     } else if (now.kind === 'order') {
       if (wrong) { await page.click('.ml-learn__foot .mat-btn--ghost'); } else {
@@ -95,10 +96,12 @@ async function learn(page, { address = '/Learn', wrongEvery = 6, strength = null
     }
     const verdict = await page.evaluate(() => document.querySelector('.ml-learn__foot').className);
     ok(verdict.includes(wrong ? 'is-wrong' : 'is-right'), `${now.kind} of "${word?.term}" is judged ${wrong ? 'wrong' : 'right'}: ${verdict}`);
+    ok(await page.locator('.ml-vine .ml-leaf').count() === i + 1, `a leaf for every step (${i + 1})`);
     if (wrong && seen.wrong !== 1 && pictures) { seen.wrong = 1; await shot(page, `${pictures}-wrong`); }
     await page.locator('.ml-learn__foot .mat-btn--primary').click();
   }
-  ok(await page.locator('.ml-done').count(), 'the round comes to its end');
+  ok(await page.locator('.ml-ex--done').count(), 'the round comes to its end');
+  ok(await page.locator('.ml-wreath .ml-leaf').count() >= 16, 'the leaves of the round make a wreath');
   await page.waitForTimeout(400);
   if (pictures) { await shot(page, `${pictures}-done`); }
   await page.unroute('**/live/learn/package**');
@@ -270,8 +273,8 @@ async function past(page, days) {
     await context.setOffline(true);
     await page.goto(`${base}/Learn?source=more`);
     await page.waitForSelector('.ml-ex');
-    ok(!(await page.locator('.ml-done').count()), 'the trainer has words without a network');
-    for (let i = 0; i < 80 && !(await page.locator('.ml-done').count()); i++) {
+    ok(!(await page.locator('.ml-ex--done').count()), 'the trainer has words without a network');
+    for (let i = 0; i < 80 && !(await page.locator('.ml-ex--done').count()); i++) {
       if (await page.locator('.ml-ex--intro').count()) { await page.click('.ml-learn__foot .mat-btn--primary'); continue; }
       if (await page.locator('.ml-options').count()) { await page.locator('.ml-option').first().click(); } else if (await page.locator('.ml-type').count()) { await page.fill('.ml-type', 'x'); await page.keyboard.press('Enter'); } else { await page.click('.ml-learn__foot .mat-btn--ghost'); }
       const mine = page.locator('.ml-learn__foot .mat-btn--ghost', { hasText: 'War richtig gemeint' });

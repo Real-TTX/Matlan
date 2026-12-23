@@ -9,11 +9,11 @@
    - Never touched: /api (the platform), /live (the words, the answers, the AI), a list behind a link (/d/…: its owner may switch it off at any time) and every
      request that is not a GET.
    - Signing out and erasing the account clear every kept page (pwa.js sends "ml-clear"). */
-const VERSION = 'matlan-v1';
+const VERSION = 'matlan-v2';
 const PAGES = 'ml-pages';
 // only files that exist: a missing one would be answered by the sign-in page (and fail the install)
 const SHELL = ['/offline.html', '/js/offline.js', '/js/pwa.js', '/js/site.js', '/js/learn/core.js', '/js/learn/net.js', '/js/learn/outbox.js', '/js/learn/page.js',
-  '/js/learn/speech.js', '/js/learn/today.js', '/js/learn/trainer.js', '/matui/matui.css', '/matui/matui.js', '/matui/matui.boot.js', '/css/app.css', '/css/learn.css',
+  '/js/learn/speech.js', '/js/learn/today.js', '/js/learn/trainer.js', '/js/learn/vine.js', '/matui/matui.css', '/matui/matui.js', '/matui/matui.boot.js', '/css/app.css', '/css/learn.css',
   '/favicon.svg', '/img/icon-192.png', '/img/icon-512.png', '/img/logo/matlan-logo.svg', '/img/logo/matlan-logo-dark.svg', '/manifest.webmanifest'];
 const MAX_PAGES = 60;
 

@@ -1,6 +1,7 @@
 @inject Assets Toolkit
 @inject CurrentUser Me
 @{
+    // (the colour of the browser's bar is the upper edge of the field, app.css)
     // The trainer: the whole window, no menu – one question at a time. The toolkit's tokens, buttons and dialogs inside it.
     var user = Me.Snapshot!;
     var title = ViewData["Title"] as string ?? Ui.AppName;
@@ -12,8 +13,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#e3eee6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121a14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#337043" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d4728" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="noindex" />
     <title>@title · @Ui.AppName</title>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
