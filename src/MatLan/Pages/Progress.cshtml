@@ -21,7 +21,7 @@ else
         <div class="mat-stat mat-stat--accent"><span class="mat-stat__icon">@Ui.Icon("book")</span><span class="mat-stat__label">@L["Today.Learned"]</span><span class="mat-stat__value">@p.Words</span></div>
         <div class="mat-stat"><span class="mat-stat__icon">@Ui.Icon("flame")</span><span class="mat-stat__label">@L["Progress.Streak"]</span><span class="mat-stat__value">@Model.Streak</span><span class="mat-stat__delta">@L["Progress.Best", p.BestStreak]</span></div>
         <div class="mat-stat"><span class="mat-stat__icon">@Ui.Icon("check")</span><span class="mat-stat__label">@L["Progress.Right"]</span><span class="mat-stat__value">@(p.Reviews30 == 0 ? "–" : Ui.Percent(Model.Right))</span><span class="mat-stat__delta">@L["Progress.30Days"]</span></div>
-        <div class="mat-stat"><span class="mat-stat__icon">@Ui.Icon("clock")</span><span class="mat-stat__label">@L["Progress.Time"]</span><span class="mat-stat__value">@(p.Minutes30 < 100 ? L["Progress.Minutes", p.Minutes30] : L["Progress.Hours", (p.Minutes30 / 60.0).ToString("0.#")])</span><span class="mat-stat__delta">@L["Progress.30Days"]</span></div>
+        <div class="mat-stat"><span class="mat-stat__icon">@Ui.Icon("clock")</span><span class="mat-stat__label">@L["Progress.Time"]</span><span class="mat-stat__value">@(p.Minutes30 < 100 ? L["Progress.Minutes", p.Minutes30] : L["Progress.Hours", Ui.Number(Math.Round(p.Minutes30 / 60.0, 1))])</span><span class="mat-stat__delta">@L["Progress.30Days"]</span></div>
     </div>
 
     <section class="mat-card ml-section" aria-labelledby="progress-year">
@@ -41,7 +41,7 @@ else
     <div class="mat-cols ml-section">
         <div class="mat-col-12 mat-col-md-6">
             <div class="mat-card"><div class="mat-card__body">
-                <figure class="mat-chart ml-ring" data-chart="ring">
+                <figure class="mat-chart ml-chart-strength" data-chart="ring">
                     <figcaption class="mat-chart__title">@L["Progress.Strengths"]</figcaption>
                     <table class="mat-table mat-chart__data">
                         <thead><tr><th scope="col">@L["Words.Strength"]</th><th scope="col" class="mat-num">@L["Words.Title"]</th></tr></thead>

@@ -359,6 +359,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 991.98px) { .ml-col-below { margin-top: var(--mat-space-4); } }
 
 /* the ring of the strengths has the colours of the tiles on the start page */
-.ml-ring [data-series="1"] { --mat-chart-ink: var(--mat-success); }
-.ml-ring [data-series="2"] { --mat-chart-ink: var(--mat-info); }
-.ml-ring [data-series="3"] { --mat-chart-ink: var(--mat-warning); }
+.ml-chart-strength [data-series="1"] { --mat-chart-ink: var(--mat-success); }
+.ml-chart-strength [data-series="2"] { --mat-chart-ink: var(--mat-info); }
+.ml-chart-strength [data-series="3"] { --mat-chart-ink: var(--mat-warning); }
